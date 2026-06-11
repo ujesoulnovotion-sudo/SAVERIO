@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f1923">
+<title>Invoice Pro — Biru Telur Asin</title>
+<link rel="manifest" id="manifest-link">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f1923;--bg2:#162130;--bg3:#1c2d3f;--bg4:#243549;
+  --border:#2a3f55;--border2:#3a5570;
+  --text:#ddeeff;--text2:#7a9bb8;--text3:#4d6e8a;
+  --tea:#89CDD3;--tea2:#aee0e5;--tea3:#c8eef1;--tea4:#e4f7f9;
+  --teabg:rgba(137,205,211,.13);--teaborder:rgba(137,205,211,.3);
+  --teanav:rgba(137,205,211,.08);
+  --teadark:#1a4a54;--teadeep:#0d2e36;
+  --green:#3fb950;--greenbg:rgba(63,185,80,.1);
+  --red:#f85149;--redbg:rgba(248,81,73,.1);
+  --orange:#e3a341;--orangebg:rgba(227,163,65,.1);
+  --purple:#bc8cff;--purplebg:rgba(188,140,255,.1);
+  --radius:8px;--radius2:14px;
+  --shadow:0 8px 32px rgba(0,0,0,.5);
+  --font-head:'Space Grotesk',sans-serif;
+  --font-body:'Inter',sans-serif;
+}
+/* ── TEMA: Midnight Purple ── */
+[data-theme="purple"]{
+  --bg:#13101f;--bg2:#1c1730;--bg3:#251f3d;--bg4:#2e274a;
+  --border:#3a2f5a;--border2:#5a4a8a;
+  --text:#e8e0ff;--text2:#9a88c8;--text3:#6a5898;
+  --tea:#b48cff;--tea2:#c8aaff;--tea3:#dcc8ff;--tea4:#f0e8ff;
+  --teabg:rgba(180,140,255,.13);--teaborder:rgba(180,140,255,.3);
+  --teanav:rgba(180,140,255,.08);--teadark:#2a1a54;--teadeep:#180d36;
+}
+/* ── TEMA: Sunset Orange ── */
+[data-theme="orange"]{
+  --bg:#1f1208;--bg2:#2d1a0a;--bg3:#3d2410;--bg4:#4a2e18;
+  --border:#5a3a20;--border2:#8a5a30;
+  --text:#fff0d8;--text2:#c8986a;--text3:#8a6840;
+  --tea:#ff9a4a;--tea2:#ffb06a;--tea3:#ffc888;--tea4:#ffe0b0;
+  --teabg:rgba(255,154,74,.13);--teaborder:rgba(255,154,74,.3);
+  --teanav:rgba(255,154,74,.08);--teadark:#542a0d;--teadeep:#361a08;
+}
+/* ── TEMA: Forest Green ── */
+[data-theme="green"]{
+  --bg:#0a1a0f;--bg2:#102218;--bg3:#162e20;--bg4:#1c3a28;
+  --border:#2a4a35;--border2:#3a6a48;
+  --text:#d0f0d8;--text2:#72a885;--text3:#427858;
+  --tea:#4ad87a;--tea2:#6ae895;--tea3:#90f0aa;--tea4:#c0f8d0;
+  --teabg:rgba(74,216,122,.13);--teaborder:rgba(74,216,122,.3);
+  --teanav:rgba(74,216,122,.08);--teadark:#0d3a1a;--teadeep:#072410;
+}
+/* ── TEMA: Rose Pink ── */
+[data-theme="pink"]{
+  --bg:#1f0f18;--bg2:#2d1520;--bg3:#3d1e2c;--bg4:#4a2535;
+  --border:#5a3045;--border2:#8a4868;
+  --text:#ffe0ee;--text2:#c878a0;--text3:#884860;
+  --tea:#ff6aaa;--tea2:#ff88bc;--tea3:#ffaace;--tea4:#ffcce0;
+  --teabg:rgba(255,106,170,.13);--teaborder:rgba(255,106,170,.3);
+  --teanav:rgba(255,106,170,.08);--teadark:#540d2a;--teadeep:#360818;
+}
+/* ── TEMA: Light / Siang ── */
+[data-theme="light"]{
+  --bg:#f0f4f8;--bg2:#ffffff;--bg3:#e8edf2;--bg4:#dde4ec;
+  --border:#c8d4e0;--border2:#a0b4c8;
+  --text:#1a2535;--text2:#4a6080;--text3:#7a90a8;
+  --tea:#0e8a9e;--tea2:#0a7085;--tea3:#086070;--tea4:#e0f4f8;
+  --teabg:rgba(14,138,158,.1);--teaborder:rgba(14,138,158,.3);
+  --teanav:rgba(14,138,158,.08);--teadark:#b8e8f0;--teadeep:#d8f4f8;
+  --green:#1a8a38;--greenbg:rgba(26,138,56,.1);
+  --red:#cc2820;--redbg:rgba(204,40,32,.1);
+  --orange:#b87800;--orangebg:rgba(184,120,0,.1);
+  --purple:#7040c0;--purplebg:rgba(112,64,192,.1);
+  --shadow:0 4px 20px rgba(0,0,0,.12);
+}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+.layout{display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{width:220px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:1.25rem 0;position:fixed;height:100vh;z-index:50;transition:transform .25s;overflow-y:auto}
+.sidebar-logo{padding:0 1.25rem 1.25rem;border-bottom:1px solid var(--border);margin-bottom:.75rem}
+.sidebar-logo h1{font-family:var(--font-head);font-size:1.1rem;font-weight:800;color:var(--tea);letter-spacing:-.5px}
+.sidebar-logo p{font-size:.7rem;color:var(--text3);margin-top:.1rem}
+.nav-item{display:flex;align-items:center;gap:.65rem;padding:.6rem 1.25rem;color:var(--text2);font-size:.84rem;font-weight:500;cursor:pointer;transition:all .15s;border-left:2.5px solid transparent;user-select:none}
+.nav-item:hover{background:var(--bg3);color:var(--text)}
+.nav-item.active{background:var(--teanav);color:var(--tea);border-left-color:var(--tea)}
+.nav-icon{font-size:1rem;width:20px;text-align:center}
+.nav-group{padding:.5rem 1.25rem .2rem;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3)}
+
+/* MAIN */
+.main{margin-left:220px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:.85rem 1.5rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40}
+.topbar-title{font-family:var(--font-head);font-size:1rem;font-weight:700}
+.topbar-actions{display:flex;gap:.5rem;align-items:center}
+.content{padding:1.5rem;flex:1}
+.page{display:none}.page.active{display:block}
+
+/* CARDS */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:1.25rem;margin-bottom:1rem}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.card-title{font-family:var(--font-head);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text2);display:flex;align-items:center;gap:.5rem}
+.card-title::before{content:'';width:3px;height:13px;background:var(--tea);border-radius:2px;display:block}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.85rem;margin-bottom:1.25rem}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:1rem 1.25rem;position:relative;overflow:hidden}
+.stat-card::after{content:'';position:absolute;top:0;right:0;width:60px;height:60px;border-radius:0 var(--radius2) 0 100%;opacity:.1;background:var(--tea)}
+.stat-icon{font-size:1.4rem;margin-bottom:.5rem}
+.stat-value{font-family:var(--font-head);font-size:1.4rem;font-weight:800;line-height:1;color:var(--tea)}
+.stat-value.green{color:var(--green)}.stat-value.purple{color:var(--purple)}
+.stat-label{font-size:.72rem;color:var(--text2);margin-top:.3rem}
+
+/* FORMS */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.form-grid.g3{grid-template-columns:1fr 1fr 1fr}
+.form-full{grid-column:1/-1}
+label{display:block;font-size:.75rem;font-weight:600;color:var(--text2);margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.4px}
+input,select,textarea{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);padding:.6rem .85rem;font-size:.88rem;font-family:var(--font-body);outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--tea);box-shadow:0 0 0 3px rgba(137,205,211,.15)}
+input::placeholder,textarea::placeholder{color:var(--text3)}
+select option{background:var(--bg3)}
+textarea{resize:vertical;min-height:70px}
+input[readonly]{color:var(--tea);font-weight:700;cursor:default}
+input[type=file]{padding:.4rem;font-size:.8rem;cursor:pointer;border-style:dashed}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1rem;border-radius:var(--radius);font-size:.82rem;font-weight:600;cursor:pointer;border:1px solid transparent;transition:all .18s;font-family:var(--font-body);white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-tea{background:var(--tea);color:#0d2e36;border-color:var(--tea)}
+.btn-tea:hover{background:var(--tea2)}
+.btn-ghost{background:transparent;color:var(--text2);border-color:var(--border)}
+.btn-ghost:hover{background:var(--bg3);color:var(--text)}
+.btn-green{background:var(--greenbg);color:var(--green);border-color:rgba(63,185,80,.3)}
+.btn-green:hover{background:rgba(63,185,80,.2)}
+.btn-red{background:var(--redbg);color:var(--red);border-color:rgba(248,81,73,.3)}
+.btn-red:hover{background:rgba(248,81,73,.2)}
+.btn-orange{background:var(--orangebg);color:var(--orange);border-color:rgba(227,163,65,.3)}
+.btn-purple{background:var(--purplebg);color:var(--purple);border-color:rgba(188,140,255,.3)}
+.btn-sm{padding:.38rem .7rem;font-size:.76rem}
+.btn-row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+
+/* TABLES */
+.tbl{width:100%;border-collapse:collapse;font-size:.84rem}
+.tbl th{background:var(--bg3);padding:.55rem .85rem;text-align:left;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--text3);border-bottom:1px solid var(--border)}
+.tbl td{padding:.6rem .85rem;border-bottom:1px solid var(--border);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:rgba(137,205,211,.03)}
+.tbl td input{padding:.35rem .55rem;font-size:.83rem;border-radius:6px}
+.tbl-wrap{overflow-x:auto;border-radius:var(--radius2);border:1px solid var(--border)}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:.22rem .65rem;border-radius:20px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.badge-paid{background:var(--greenbg);color:var(--green);border:1px solid rgba(63,185,80,.3)}
+.badge-unpaid{background:var(--redbg);color:var(--red);border:1px solid rgba(248,81,73,.3)}
+.badge-partial{background:var(--orangebg);color:var(--orange);border:1px solid rgba(227,163,65,.3)}
+.badge-low{background:var(--redbg);color:var(--red);border:1px solid rgba(248,81,73,.3)}
+.badge-ok{background:var(--greenbg);color:var(--green);border:1px solid rgba(63,185,80,.3)}
+
+/* LOGO DROP */
+.logo-drop{border:1.5px dashed var(--border2);border-radius:var(--radius);padding:1rem;text-align:center;background:var(--bg3);min-height:110px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s}
+.logo-drop:hover{border-color:var(--tea);background:var(--teabg)}
+.logo-drop img{max-height:90px;max-width:220px;object-fit:contain}
+.logo-ph{font-size:.8rem;color:var(--text3)}
+
+/* ITEMS */
+.item-del{background:var(--redbg);color:var(--red);border:1px solid rgba(248,81,73,.25);padding:.3rem .55rem;border-radius:6px;cursor:pointer;font-size:.75rem;font-weight:700;transition:all .18s}
+.item-del:hover{background:var(--red);color:#fff}
+
+/* TOTALS */
+.totals-panel{background:linear-gradient(135deg,var(--teadeep),var(--teadark));border:1px solid var(--teaborder);border-radius:var(--radius2);padding:1.25rem;margin-top:1rem}
+.tot-row{display:flex;justify-content:space-between;font-size:.88rem;padding:.32rem 0;border-bottom:1px solid rgba(137,205,211,.1)}
+.tot-row span:first-child{color:var(--text2)}
+.tot-grand{display:flex;justify-content:space-between;font-family:var(--font-head);font-size:1.2rem;font-weight:800;margin-top:.75rem;padding:.75rem;background:rgba(137,205,211,.15);border:1px solid var(--teaborder);border-radius:var(--radius);color:var(--tea)}
+
+/* TOAST */
+.ai-dot-pulse{width:8px;height:8px;border-radius:50%;background:var(--tea);animation:aiPulse .8s ease-in-out infinite alternate}@keyframes aiPulse{from{opacity:.3;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+#toast{position:fixed;bottom:1.5rem;right:1.5rem;padding:.75rem 1.25rem;border-radius:var(--radius);font-size:.83rem;font-weight:600;box-shadow:var(--shadow);transform:translateY(80px);opacity:0;transition:all .3s;z-index:9999;font-family:var(--font-body);max-width:300px;border:1px solid transparent}
+#toast.show{transform:translateY(0);opacity:1}
+#toast.success{background:#0a2e1a;color:var(--green);border-color:rgba(63,185,80,.4)}
+#toast.error{background:#2e0a0a;color:var(--red);border-color:rgba(248,81,73,.4)}
+#toast.warn{background:#1a2e0a;color:var(--orange);border-color:rgba(227,163,65,.4)}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:1.5rem;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;box-shadow:var(--shadow)}
+.modal-title{font-family:var(--font-head);font-size:1rem;font-weight:800;margin-bottom:1.25rem;color:var(--tea);display:flex;justify-content:space-between;align-items:center}
+.modal-close{cursor:pointer;color:var(--text2);font-size:1.2rem}
+.modal-close:hover{color:var(--text)}
+.divider{border:none;border-top:1px solid var(--border);margin:1rem 0}
+
+/* EDIT TEXT */
+.edit-text-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.et-row{display:flex;flex-direction:column;gap:.25rem}
+.et-label{font-size:.7rem;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.et-input{background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:.45rem .65rem;font-size:.83rem;font-family:var(--font-body);outline:none;transition:border-color .2s;width:100%}
+.et-input:focus{border-color:var(--tea)}
+.et-section{font-size:.78rem;font-weight:700;color:var(--tea);text-transform:uppercase;letter-spacing:.8px;margin:.75rem 0 .5rem}
+
+/* ================================================================
+   INVOICE DOCUMENT — BIRU TELUR ASIN
+   ================================================================ */
+.doc-frame{background:#fff;color:#1a2530;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 0 0 1px #b8dde2,0 28px 70px rgba(0,0,0,.6)}
+.doc-frame::before{content:'';position:absolute;inset:7px;border:1.5px solid rgba(137,205,211,.55);border-radius:13px;pointer-events:none;z-index:5}
+.doc-frame-bg{position:absolute;inset:0;pointer-events:none;z-index:0}
+.doc-frame-bg::before{content:'';position:absolute;top:18px;left:18px;right:18px;bottom:18px;border-top:2px solid rgba(137,205,211,.12);border-left:2px solid rgba(137,205,211,.12);border-right:none;border-bottom:none;border-radius:8px 0 0 0}
+.doc-frame-bg::after{content:'';position:absolute;top:18px;left:18px;right:18px;bottom:18px;border-bottom:2px solid rgba(137,205,211,.12);border-right:2px solid rgba(137,205,211,.12);border-top:none;border-left:none;border-radius:0 0 8px 0}
+.doc-watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-28deg);font-family:var(--font-head);font-size:88px;font-weight:900;color:rgba(137,205,211,.04);pointer-events:none;z-index:1;white-space:nowrap;letter-spacing:-2px}
+.doc-content{position:relative;z-index:2}
+
+.inv-head{display:flex;justify-content:space-between;align-items:flex-start;padding:1.75rem 2rem 1.35rem;background:linear-gradient(135deg,#0d2e36 0%,#1a5a68 60%,#217a8c 100%);position:relative}
+.inv-head::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#89CDD3,#c8eef1,#89CDD3)}
+.inv-brand-name{font-family:var(--font-head);font-size:1rem;font-weight:800;color:#fff;margin-bottom:.1rem}
+.inv-brand-detail{font-size:.73rem;color:rgba(255,255,255,.5);line-height:1.7}
+.inv-doc-type{font-family:var(--font-head);font-size:2.4rem;font-weight:900;color:#89CDD3;letter-spacing:-2px;line-height:1}
+.inv-doc-sub{font-size:.66rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:2.5px;margin-top:.15rem}
+.inv-doc-no{font-family:var(--font-head);font-size:.88rem;font-weight:700;color:rgba(255,255,255,.85);margin-top:.45rem}
+
+.inv-strip{display:grid;grid-template-columns:1fr 1fr 1fr;background:#e8f7f9;border-bottom:1px solid #b8dde2}
+.inv-strip-cell{padding:.9rem 1.25rem;border-right:1px solid #b8dde2}
+.inv-strip-cell:last-child{border-right:none}
+.inv-strip-label{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#2a8a9e;margin-bottom:.2rem}
+.inv-strip-val{font-size:.88rem;font-weight:700;color:#0d2e36;font-family:var(--font-head)}
+
+.inv-bill{display:grid;grid-template-columns:1fr 1fr;padding:1.25rem 1.5rem;gap:1rem;background:#fff}
+.inv-bill-label{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#2a8a9e;margin-bottom:.3rem;display:flex;align-items:center;gap:.35rem}
+.inv-bill-label::before{content:'';display:block;width:14px;height:2px;background:#89CDD3;border-radius:1px}
+.inv-bill-name{font-family:var(--font-head);font-size:1rem;font-weight:800;color:#0d2e36}
+.inv-bill-addr{font-size:.78rem;color:#5a7a88;line-height:1.6;margin-top:.12rem}
+
+.inv-table-wrap{padding:0 1.5rem 1.25rem}
+.inv-tbl{width:100%;border-collapse:collapse;font-size:.82rem}
+.inv-tbl thead tr{background:linear-gradient(90deg,#0d2e36,#1a5a68)}
+.inv-tbl thead th{padding:.65rem .85rem;text-align:left;font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#89CDD3}
+.inv-tbl thead th:nth-child(n+3){text-align:right}
+.inv-tbl tbody tr{border-bottom:1px solid #d8eff2}
+.inv-tbl tbody tr:nth-child(even){background:#f4fcfd}
+.inv-tbl tbody tr:last-child{border-bottom:2px solid #b8dde2}
+.inv-tbl td{padding:.62rem .85rem;color:#2a3540}
+.inv-tbl td:nth-child(n+3){text-align:right}
+.inv-tbl .row-no{color:#89CDD3;font-weight:800;font-family:var(--font-head)}
+
+.inv-totals-area{display:flex;justify-content:flex-end;padding:0 1.5rem 1.25rem}
+.inv-totals-box{width:285px}
+.inv-tot-row{display:flex;justify-content:space-between;padding:.35rem 0;font-size:.82rem;border-bottom:1px dashed #c8e8ec;color:#4a6a78}
+.inv-tot-row span:first-child{color:#7a9aa8}
+.inv-grand-row{display:flex;justify-content:space-between;padding:.8rem 1rem;background:linear-gradient(135deg,#0d2e36,#1a5a68);border-radius:8px;margin-top:.5rem}
+.inv-grand-row span:first-child{font-family:var(--font-head);font-weight:800;color:rgba(255,255,255,.6);font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;align-self:center}
+.inv-grand-row span:last-child{font-family:var(--font-head);font-weight:900;color:#89CDD3;font-size:1.05rem}
+
+.inv-bottom{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:0 1.5rem 1.5rem}
+.inv-pay-box{background:#e8f7f9;border:1px solid #b8dde2;border-radius:8px;padding:.85rem 1rem}
+.inv-pay-title{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#2a8a9e;margin-bottom:.4rem}
+.inv-pay-bank{font-family:var(--font-head);font-weight:800;font-size:.92rem;color:#0d2e36}
+.inv-pay-rek{font-size:.78rem;color:#5a7a88}
+.inv-note-box{background:#f0fcfd;border:1px solid #c8e8ec;border-radius:8px;padding:.85rem 1rem}
+.inv-note-title{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#2a8a9e;margin-bottom:.4rem}
+.inv-note-text{font-size:.78rem;color:#5a7a88;font-style:italic;line-height:1.6}
+
+.inv-footer-ribbon{background:linear-gradient(135deg,#0d2e36,#1a5a68);padding:.85rem 1.5rem;display:flex;justify-content:space-between;align-items:center}
+.inv-footer-ribbon p{font-size:.7rem;color:rgba(255,255,255,.4)}
+.inv-status-pill{padding:.3rem .85rem;border-radius:20px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.inv-status-pill.paid{background:rgba(63,185,80,.2);color:#3fb950;border:1px solid rgba(63,185,80,.4)}
+.inv-status-pill.unpaid{background:rgba(248,81,73,.2);color:#f85149;border:1px solid rgba(248,81,73,.4)}
+.inv-status-pill.partial{background:rgba(227,163,65,.2);color:#e3a341;border:1px solid rgba(227,163,65,.4)}
+
+/* ================================================================
+   SURAT JALAN — BIRU TELUR ASIN
+   ================================================================ */
+.sj-frame{background:#fff;color:#1a2530;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px #b8dde2,0 28px 70px rgba(0,0,0,.6);position:relative}
+.sj-frame::before{content:'';position:absolute;inset:7px;border:1.5px solid rgba(137,205,211,.4);border-radius:13px;pointer-events:none;z-index:5}
+.sj-head{background:linear-gradient(135deg,#0d2e36 0%,#217a8c 100%);padding:1.5rem 2rem;display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+.sj-head::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#89CDD3,#c8eef1,#89CDD3)}
+.sj-doc-type{font-family:var(--font-head);font-size:1.85rem;font-weight:900;color:#89CDD3;letter-spacing:-1px;line-height:1}
+.sj-doc-sub{font-size:.67rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:2.5px;margin-top:.15rem}
+.sj-doc-no{font-size:.88rem;font-weight:700;color:#fff;margin-top:.5rem;font-family:var(--font-head)}
+.sj-strip{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;background:#e8f7f9;border-bottom:1px solid #b8dde2}
+.sj-strip-cell{padding:.8rem 1rem;border-right:1px solid #b8dde2}.sj-strip-cell:last-child{border-right:none}
+.sj-strip-label{font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#2a8a9e;margin-bottom:.2rem}
+.sj-strip-val{font-size:.85rem;font-weight:700;color:#0d2e36;font-family:var(--font-head)}
+.sj-parties{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:1.25rem 1.5rem;background:#fff}
+.sj-party-box{background:#e8f7f9;border:1px solid #b8dde2;border-radius:8px;padding:.85rem 1rem}
+.sj-party-label{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#2a8a9e;margin-bottom:.3rem}
+.sj-party-name{font-family:var(--font-head);font-size:.95rem;font-weight:800;color:#0d2e36}
+.sj-party-detail{font-size:.76rem;color:#5a7a88;line-height:1.6}
+.sj-table-wrap{padding:0 1.5rem 1.25rem}
+.sj-tbl{width:100%;border-collapse:collapse;font-size:.82rem}
+.sj-tbl thead tr{background:linear-gradient(90deg,#0d2e36,#217a8c)}
+.sj-tbl thead th{padding:.6rem .85rem;text-align:left;font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#89CDD3}
+.sj-tbl thead th:last-child{text-align:right}
+.sj-tbl tbody tr{border-bottom:1px solid #d8eff2}.sj-tbl tbody tr:nth-child(even){background:#f4fcfd}
+.sj-tbl td{padding:.6rem .85rem;color:#2a3540}.sj-tbl td:last-child{text-align:right;font-weight:700}
+.sj-sign{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;padding:0 1.5rem 1.5rem}
+.sj-sign-box{border:1px solid #b8dde2;border-radius:8px;padding:1rem;text-align:center}
+.sj-sign-title{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#2a8a9e;margin-bottom:.35rem}
+.sj-sign-space{height:60px;border-bottom:1px dashed #89CDD3;margin-bottom:.35rem}
+.sj-sign-name{font-size:.75rem;color:#2a3540}
+.sj-footer{background:linear-gradient(135deg,#0d2e36,#217a8c);padding:.8rem 1.5rem;display:flex;justify-content:space-between;align-items:center}
+.sj-footer p{font-size:.68rem;color:rgba(255,255,255,.4)}
+
+/* INVENTORY */
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.85rem;margin-bottom:1.25rem}
+.inv-product-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:1rem;transition:all .18s}
+.inv-product-card:hover{border-color:var(--teaborder);transform:translateY(-1px)}
+.inv-product-card.low-stock{border-color:rgba(248,81,73,.3);background:rgba(248,81,73,.04)}
+.ipc-icon{font-size:1.8rem;margin-bottom:.5rem}
+.ipc-name{font-family:var(--font-head);font-size:.9rem;font-weight:700;margin-bottom:.2rem}
+.ipc-sku{font-size:.7rem;color:var(--text3);margin-bottom:.5rem}
+.ipc-price{font-size:.92rem;font-weight:700;color:var(--tea)}
+.ipc-stock{display:flex;justify-content:space-between;align-items:center;margin-top:.6rem}
+.ipc-stock-val{font-family:var(--font-head);font-size:1rem;font-weight:800}
+.ipc-stock-label{font-size:.68rem;color:var(--text3)}
+.progress-bar{height:4px;background:var(--bg3);border-radius:2px;margin-top:.5rem;overflow:hidden}
+.progress-fill{height:100%;border-radius:2px;transition:width .4s}
+.progress-fill.ok{background:var(--green)}.progress-fill.warn{background:var(--orange)}.progress-fill.low{background:var(--red)}
+
+.empty{text-align:center;padding:2.5rem 1rem;color:var(--text3)}
+.empty .e-icon{font-size:2.5rem;margin-bottom:.75rem}
+.empty p{font-size:.85rem}
+
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.btn-install{display:none;align-items:center;gap:.4rem;background:var(--tea);color:#0d2e36;border:none;padding:.45rem .9rem;border-radius:var(--radius);font-size:.78rem;font-weight:700;cursor:pointer;font-family:var(--font-body)}
+.btn-install.visible{display:flex}
+
+/* THEME CHIPS */
+.theme-chip{display:flex;flex-direction:column;align-items:center;gap:.4rem;cursor:pointer;opacity:.6;transition:all .2s}
+.theme-chip:hover{opacity:.85;transform:translateY(-2px)}
+.theme-chip.active{opacity:1;transform:translateY(-2px)}
+.theme-chip.active .theme-swatch{box-shadow:0 0 0 3px var(--tea),0 0 0 5px var(--bg)}
+.theme-swatch{width:52px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.1)}
+.theme-chip span{font-size:.65rem;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px}
+#brand-logo-wrap img{display:block;max-height:40px;max-width:160px;object-fit:contain;margin-bottom:.4rem}
+
+@media print{
+  .sidebar,.topbar,.btn-row,.no-print,#toast,.modal-overlay{display:none!important}
+  body{background:#fff}.main{margin-left:0}.page{display:block!important}
+  .content{padding:0}.card{display:none}
+  #print-area,#sj-print-area{display:block!important}
+  .doc-frame,.sj-frame{box-shadow:none}
+}
+@media(max-width:900px){.stats-row{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){
+  .sidebar{transform:translateX(-100%);width:75%;max-width:260px;box-shadow:0 0 40px rgba(0,0,0,.6)}.sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .stats-row{grid-template-columns:1fr 1fr!important}
+  .form-grid,.form-grid.g3{grid-template-columns:1fr}
+  .inv-strip,.sj-strip{grid-template-columns:1fr 1fr}
+  .inv-bill,.sj-parties,.inv-bottom,.sj-sign{grid-template-columns:1fr}
+  .inv-grid{grid-template-columns:1fr 1fr}
+  .edit-text-grid{grid-template-columns:1fr}
+  .inv-head{flex-direction:column;gap:1rem}
+  .inv-doc-type{font-size:1.8rem!important}
+  .inv-title-block{text-align:left!important}
+  .inv-totals-area{justify-content:stretch}.inv-totals-box{width:100%!important}
+  .tbl-wrap{font-size:.78rem}
+  .tbl th,.tbl td{padding:.45rem .55rem}
+  .btn-row{gap:.35rem}
+  .btn{padding:.48rem .7rem;font-size:.78rem}
+  .content{padding:.85rem}
+  .card{padding:1rem}
+  .topbar{padding:.65rem .85rem}
+  /* Bottom nav bar for mobile */
+  .mobile-bottom-nav{display:flex!important}
+  /* Hide sidebar nav groups on mobile, show only icons */
+  .sidebar .nav-group{font-size:.58rem;padding:.35rem .9rem .15rem}
+  .sidebar .nav-item{padding:.55rem .9rem}
+  /* Make invoice doc scrollable on mobile */
+  #print-area,#sj-print-area{overflow-x:auto}
+  .doc-frame,.sj-frame{min-width:600px;border-radius:12px}
+  .inv-table-wrap,.sj-table-wrap{overflow-x:auto}
+  /* Fix modal on mobile */
+  .modal{margin:.5rem;width:calc(100% - 1rem);max-height:85vh}
+  /* topbar compact */
+  .topbar-title{font-size:.88rem}
+  #btn-nav-back,#btn-nav-fwd{display:none}
+}
+/* Mobile bottom nav */
+.mobile-bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);z-index:60;padding:.35rem 0 env(safe-area-inset-bottom,.35rem)}
+.mbn-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.35rem .2rem;cursor:pointer;color:var(--text3);font-size:.6rem;font-weight:600;transition:color .15s}
+.mbn-item.active{color:var(--tea)}
+.mbn-icon{font-size:1.2rem}
+/* Tambah padding bawah di mobile untuk bottom nav */
+@media(max-width:700px){.content{padding-bottom:70px!important}}
+/* Overlay saat sidebar terbuka di mobile */
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:49}
+.sidebar-overlay.visible{display:block}
+</style>
+</head>
+<body>
+<div class="layout">
+<!-- OVERLAY untuk mobile sidebar -->
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+<!-- MOBILE BOTTOM NAV -->
+<div class="mobile-bottom-nav" id="mobile-bottom-nav">
+  <div class="mbn-item active" onclick="gotoMobile('dashboard')"><span class="mbn-icon">📊</span>Dashboard</div>
+  <div class="mbn-item" onclick="gotoMobile('buat-invoice')"><span class="mbn-icon">📝</span>Invoice</div>
+  <div class="mbn-item" onclick="gotoMobile('preview-invoice')"><span class="mbn-icon">🧾</span>Preview</div>
+  <div class="mbn-item" onclick="gotoMobile('inventory')"><span class="mbn-icon">📦</span>Inventori</div>
+  <div class="mbn-item" onclick="gotoMobile('riwayat')"><span class="mbn-icon">📋</span>Riwayat</div>
+</div>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div id="brand-logo-wrap" style="display:none;margin-bottom:.5rem">
+      <img id="sidebar-logo-img" style="max-height:40px;max-width:160px;object-fit:contain" alt="">
+    </div>
+    <h1 id="sidebar-app-name">🐣 Invoice Pro</h1>
+    <p id="sidebar-app-sub">Biru Telur Asin Edition</p>
+  </div>
+  <span class="nav-group">Dokumen</span>
+  <div class="nav-item active" onclick="goto('dashboard')"><span class="nav-icon">📊</span> Dashboard</div>
+  <div class="nav-item" onclick="goto('buat-invoice')"><span class="nav-icon">📝</span> Buat Invoice</div>
+  <div class="nav-item" onclick="goto('preview-invoice')"><span class="nav-icon">🧾</span> Preview Invoice</div>
+  <div class="nav-item" onclick="goto('surat-jalan')"><span class="nav-icon">🚚</span> Surat Jalan</div>
+  <span class="nav-group">Data</span>
+  <div class="nav-item" onclick="goto('riwayat')"><span class="nav-icon">📋</span> Riwayat Invoice</div>
+  <div class="nav-item" onclick="goto('inventory')"><span class="nav-icon">📦</span> Inventori Barang</div>
+  <span class="nav-group">Kustomisasi</span>
+  <div class="nav-item" onclick="goto('edit-teks')"><span class="nav-icon">✏️</span> Edit Teks Invoice</div>
+  <div class="nav-item" onclick="goto('pengaturan')"><span class="nav-icon">⚙️</span> Pengaturan</div>
+  <span class="nav-group">AI</span>
+  <div class="nav-item" onclick="goto('ai-assistant')"><span class="nav-icon">🤖</span> AI Assistant</div>
+</nav>
+
+<div class="main">
+  <div class="topbar no-print">
+    <div style="display:flex;align-items:center;gap:.75rem">
+      <button class="btn btn-ghost btn-sm" onclick="toggleSidebar()" id="menu-btn" style="display:none;padding:.4rem .6rem">☰</button>
+      <span class="topbar-title" id="page-title">Dashboard</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost btn-sm" id="btn-nav-back" onclick="navBack()" disabled title="Halaman Sebelumnya" style="font-size:1.1rem;padding:.38rem .65rem">‹</button>
+      <button class="btn btn-ghost btn-sm" id="btn-nav-fwd" onclick="navForward()" disabled title="Halaman Berikutnya" style="font-size:1.1rem;padding:.38rem .65rem">›</button>
+      <span id="undo-redo-bar" style="display:none;gap:.4rem;align-items:center">
+        <button class="btn btn-ghost btn-sm" id="btn-undo" onclick="undo()" disabled title="Undo (Ctrl+Z)" style="font-size:1rem;padding:.38rem .6rem">↩</button>
+        <button class="btn btn-ghost btn-sm" id="btn-redo" onclick="redo()" disabled title="Redo (Ctrl+Y)" style="font-size:1rem;padding:.38rem .6rem">↪</button>
+      </span>
+      <button class="btn-install" id="btn-install" onclick="installPWA()">📲 Install</button>
+      <button class="btn btn-tea btn-sm" onclick="newInvoice()">+ Invoice Baru</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+  <!-- DASHBOARD -->
+  <div class="page active" id="page-dashboard">
+    <div class="stats-row" style="grid-template-columns:repeat(5,1fr)">
+      <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-value green" id="dash-revenue">Rp 0</div><div class="stat-label">Pendapatan Lunas</div></div>
+      <div class="stat-card"><div class="stat-icon">⏳</div><div class="stat-value" style="color:var(--orange)" id="dash-piutang">Rp 0</div><div class="stat-label">Tagihan Belum Lunas</div></div>
+      <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-value" id="dash-total">Rp 0</div><div class="stat-label">Total Seluruh Tagihan</div></div>
+      <div class="stat-card"><div class="stat-icon">📋</div><div class="stat-value" id="dash-count">0</div><div class="stat-label">Invoice (<span id="dash-lunas">0</span> lunas)</div></div>
+      <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-value purple" id="dash-produk">0</div><div class="stat-label">Produk Terdaftar</div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Invoice Terbaru</div><button class="btn btn-ghost btn-sm" onclick="goto('riwayat')">Lihat semua →</button></div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>No. Invoice</th><th>Klien</th><th>Tanggal</th><th>Status</th><th>Total</th><th>Aksi</th></tr></thead><tbody id="dash-recent-body"><tr><td colspan="6"><div class="empty"><div class="e-icon">📋</div><p>Belum ada invoice</p></div></td></tr></tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Stok Menipis</div><button class="btn btn-ghost btn-sm" onclick="goto('inventory')">Kelola stok →</button></div>
+      <div id="dash-low-stock"><div class="empty"><div class="e-icon">✅</div><p>Semua stok aman</p></div></div>
+    </div>
+  </div>
+
+  <!-- BUAT INVOICE -->
+  <div class="page" id="page-buat-invoice">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Identitas Toko / Pengirim</div></div>
+      <div class="form-grid">
+        <div><label>Nama Toko / Perusahaan</label><input id="s_nama_toko" type="text" placeholder="Toko Maju Jaya"></div>
+        <div><label>Kota</label><input id="s_kota" type="text" placeholder="Jakarta"></div>
+        <div><label>Alamat Lengkap</label><input id="s_alamat" type="text" placeholder="Jl. Sudirman No. 1"></div>
+        <div><label>No. HP / WA Toko</label><input id="s_hp" type="text" placeholder="08123456789"></div>
+        <div><label>Nama Bank</label><input id="s_bank" type="text" placeholder="BCA / Mandiri"></div>
+        <div><label>No. Rekening</label><input id="s_rek" type="text" placeholder="1234567890"></div>
+        <div><label>Atas Nama Rekening</label><input id="s_atasn" type="text" placeholder="Nama Pemilik"></div>
+        <div>
+          <label>Logo Toko (PNG/JPG/WebP)</label>
+          <div class="logo-drop" id="logo-drop" onclick="document.getElementById('logo-file').click()">
+            <img id="logo-prev" style="display:none;max-height:90px;max-width:220px;object-fit:contain" alt=""><span id="logo-ph" class="logo-ph">🖼 Klik untuk upload logo</span>
+          </div>
+          <input type="file" id="logo-file" accept=".png,.jpg,.jpeg,.webp" style="display:none" onchange="handleLogo(this)">
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Data Invoice & Klien</div></div>
+      <div class="form-grid g3">
+        <div><label>No. Invoice</label><input id="f_no" readonly></div>
+        <div><label>Tanggal Invoice</label><input id="f_tgl" type="date"></div>
+        <div><label>Jatuh Tempo</label><input id="f_jatuh" type="date"></div>
+        <div><label>Nama Klien</label><input id="f_klien" type="text" placeholder="Nama pelanggan"></div>
+        <div><label>Alamat Klien</label><input id="f_alamat_klien" type="text" placeholder="Alamat pengiriman"></div>
+        <div><label>No. WA Klien</label><input id="f_wa_klien" type="text" placeholder="628xxxxxxxx"></div>
+        <div><label>Status Pembayaran</label><select id="f_status"><option value="unpaid">Belum Lunas</option><option value="partial">Bayar Sebagian</option><option value="paid">Lunas</option></select></div>
+        <div><label>Pengirim / Kurir</label><input id="f_kurir" type="text" placeholder="Nama pengirim / ekspedisi"></div>
+        <div><label>No. Kendaraan</label><input id="f_kendaraan" type="text" placeholder="B 1234 ABC"></div>
+        <div class="form-full"><label>Catatan / Keterangan</label><textarea id="f_catatan" placeholder="Catatan tambahan..."></textarea></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Item Barang / Jasa</div></div>
+      <div class="tbl-wrap">
+        <table class="tbl"><thead><tr><th style="width:35%">Nama Barang / Jasa</th><th style="width:10%">Qty</th><th style="width:13%">Satuan</th><th style="width:18%">Harga (Rp)</th><th style="width:17%">Subtotal (Rp)</th><th>✕</th></tr></thead><tbody id="items-body"></tbody></table>
+      </div>
+      <div class="btn-row" style="margin-top:.75rem">
+        <button class="btn btn-ghost btn-sm" onclick="addItem()">+ Tambah Item</button>
+        <button class="btn btn-ghost btn-sm" onclick="openPickInventory()">📦 Pilih dari Inventori</button>
+      </div>
+      <hr class="divider">
+      <div class="form-grid" style="max-width:380px;margin-left:auto">
+        <div><label>Diskon (Rp)</label><input id="f_diskon" type="number" value="0" min="0" oninput="recalc()"></div>
+        <div><label>PPN</label><select id="f_ppn" onchange="recalc()"><option value="yes">PPN 11%</option><option value="no">Tanpa PPN</option></select></div>
+      </div>
+      <div class="totals-panel">
+        <div class="tot-row"><span id="tp_sub">Subtotal</span><span id="t_sub">Rp 0</span></div>
+        <div class="tot-row"><span id="tp_dis">Diskon</span><span id="t_dis">- Rp 0</span></div>
+        <div class="tot-row"><span id="tp_ppn">PPN 11%</span><span id="t_ppn">Rp 0</span></div>
+        <div class="tot-grand"><span id="tp_grand">GRAND TOTAL</span><span id="t_grand">Rp 0</span></div>
+      </div>
+    </div>
+    <div class="btn-row no-print">
+      <button class="btn btn-tea" onclick="goto('preview-invoice')">🧾 Preview Invoice</button>
+      <button class="btn btn-ghost" onclick="goto('surat-jalan')">🚚 Preview Surat Jalan</button>
+      <button class="btn btn-green" onclick="saveRecord()">💾 Simpan</button>
+      <button class="btn btn-purple" onclick="shareWA()">💬 Kirim WA</button>
+      <button class="btn btn-ghost btn-sm" onclick="printDoc('invoice')">🖨 Cetak Invoice</button>
+      <button class="btn btn-ghost btn-sm" onclick="printDoc('sj')">🖨 Cetak Surat Jalan</button>
+      <button class="btn btn-orange btn-sm" onclick="newInvoice()" title="Buat invoice baru, data toko tetap tersimpan">📄 Invoice Baru</button>
+      <button class="btn btn-ghost btn-sm" onclick="resetForm()" title="Reset semua termasuk data toko">🔄 Reset Total</button>
+    </div>
+  </div>
+
+  <!-- PREVIEW INVOICE -->
+  <div class="page" id="page-preview-invoice">
+    <div class="btn-row no-print" style="margin-bottom:1rem">
+      <button class="btn btn-ghost btn-sm" onclick="goto('buat-invoice')">← Edit</button>
+      <button class="btn btn-ghost btn-sm" onclick="printDoc('invoice')">🖨 Cetak / PDF</button>
+      <button class="btn btn-green btn-sm" onclick="saveRecord()">💾 Simpan</button>
+      <button class="btn btn-purple btn-sm" onclick="shareWA()">💬 WA</button>
+      <button class="btn btn-tea btn-sm" onclick="goto('edit-teks')">✏️ Edit Teks</button>
+    </div>
+    <div id="print-area" class="doc-frame">
+      <div class="doc-frame-bg"></div>
+      <div class="doc-watermark" id="dw-text">INVOICE</div>
+      <div class="doc-content">
+        <div class="inv-head">
+          <div>
+            <img id="dv-logo" src="" alt="" style="display:none;max-height:80px;max-width:200px;object-fit:contain;margin-bottom:.6rem">
+            <div class="inv-brand-name" id="dv-toko">Nama Toko</div>
+            <div class="inv-brand-detail" id="dv-alamat"></div>
+            <div class="inv-brand-detail" id="dv-kontak"></div>
+          </div>
+          <div style="text-align:right">
+            <div class="inv-doc-type" id="lbl_doc_type">INVOICE</div>
+            <div class="inv-doc-sub" id="lbl_doc_sub">Faktur Pembayaran</div>
+            <div class="inv-doc-no" id="dv-no"></div>
+          </div>
+        </div>
+        <div class="inv-strip">
+          <div class="inv-strip-cell"><div class="inv-strip-label" id="lbl_strip_tgl">Tanggal</div><div class="inv-strip-val" id="dv-tgl">—</div></div>
+          <div class="inv-strip-cell"><div class="inv-strip-label" id="lbl_strip_jatuh">Jatuh Tempo</div><div class="inv-strip-val" id="dv-jatuh">—</div></div>
+          <div class="inv-strip-cell"><div class="inv-strip-label" id="lbl_strip_status">Status</div><div id="dv-status-pill"></div></div>
+        </div>
+        <div class="inv-bill">
+          <div>
+            <div class="inv-bill-label" id="lbl_bill_to">Ditagihkan Kepada</div>
+            <div class="inv-bill-name" id="dv-klien">—</div>
+            <div class="inv-bill-addr" id="dv-alamat-klien"></div>
+          </div>
+          <div>
+            <div class="inv-bill-label" id="lbl_pay_info">Informasi Pembayaran</div>
+            <div class="inv-bill-name" id="dv-bank">—</div>
+            <div class="inv-bill-addr" id="dv-rek"></div>
+          </div>
+        </div>
+        <div class="inv-table-wrap">
+          <table class="inv-tbl">
+            <thead><tr>
+              <th>#</th><th id="lbl_th_nama">Nama Barang / Jasa</th>
+              <th id="lbl_th_qty">Qty</th><th id="lbl_th_satuan">Satuan</th>
+              <th id="lbl_th_harga">Harga (Rp)</th><th id="lbl_th_subtotal">Subtotal (Rp)</th>
+            </tr></thead>
+            <tbody id="dv-items"></tbody>
+          </table>
+        </div>
+        <div class="inv-totals-area">
+          <div class="inv-totals-box">
+            <div class="inv-tot-row"><span id="lbl_sub">Subtotal</span><span id="dv-sub">Rp 0</span></div>
+            <div class="inv-tot-row"><span id="lbl_dis">Diskon</span><span id="dv-dis">- Rp 0</span></div>
+            <div class="inv-tot-row"><span id="lbl_ppn">PPN 11%</span><span id="dv-ppn">Rp 0</span></div>
+            <div class="inv-grand-row"><span id="lbl_grand">Total Tagihan</span><span id="dv-grand">Rp 0</span></div>
+          </div>
+        </div>
+        <div class="inv-bottom">
+          <div class="inv-pay-box">
+            <div class="inv-pay-title" id="lbl_cara_bayar">Cara Pembayaran</div>
+            <div class="inv-pay-bank" id="dv-pay-bank">—</div>
+            <div class="inv-pay-rek" id="dv-pay-rek"></div>
+          </div>
+          <div class="inv-note-box">
+            <div class="inv-note-title" id="lbl_catatan_box">Catatan</div>
+            <div class="inv-note-text" id="dv-catatan">—</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;padding:0 1.5rem 1.5rem">
+          <div style="border:1px solid #b8dde2;border-radius:8px;padding:.85rem 1rem;text-align:center">
+            <div style="font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#2a8a9e;margin-bottom:.3rem" id="lbl_ttd1">Hormat Kami</div>
+            <div style="height:70px;border-bottom:1px dashed #89CDD3;margin-bottom:.3rem;position:relative">
+              <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;border:1px dashed #b8dde2;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:#b8dde2">Materai</div>
+            </div>
+            <div style="font-size:.75rem;color:#2a3540;font-weight:600" id="dv-sign1-name">—</div>
+          </div>
+          <div style="border:1px solid #b8dde2;border-radius:8px;padding:.85rem 1rem;text-align:center">
+            <div style="font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#2a8a9e;margin-bottom:.3rem" id="lbl_ttd2">Mengetahui</div>
+            <div style="height:70px;border-bottom:1px dashed #89CDD3;margin-bottom:.3rem"></div>
+            <div style="font-size:.75rem;color:#2a3540;font-weight:600" id="dv-sign2-name">—</div>
+          </div>
+          <div style="border:1px solid #b8dde2;border-radius:8px;padding:.85rem 1rem;text-align:center">
+            <div style="font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#2a8a9e;margin-bottom:.3rem" id="lbl_ttd3">Penerima</div>
+            <div style="height:70px;border-bottom:1px dashed #89CDD3;margin-bottom:.3rem"></div>
+            <div style="font-size:.75rem;color:#2a3540;font-weight:600" id="dv-sign3-name">—</div>
+          </div>
+        </div>
+        <div class="inv-footer-ribbon">
+          <p id="lbl_footer_text">Dokumen ini diterbitkan secara digital dan sah tanpa tanda tangan basah.</p>
+          <div id="dv-status-ribbon"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SURAT JALAN -->
+  <div class="page" id="page-surat-jalan">
+    <div class="btn-row no-print" style="margin-bottom:1rem">
+      <button class="btn btn-ghost btn-sm" onclick="goto('buat-invoice')">← Edit Data</button>
+      <button class="btn btn-ghost btn-sm" onclick="printDoc('sj')">🖨 Cetak Surat Jalan</button>
+      <button class="btn btn-green btn-sm" onclick="saveRecord()">💾 Simpan</button>
+      <button class="btn btn-tea btn-sm" onclick="goto('edit-teks')">✏️ Edit Teks</button>
+    </div>
+    <div id="sj-print-area" class="sj-frame">
+      <div class="doc-content">
+        <div class="sj-head">
+          <div>
+            <img id="sj-logo" src="" alt="" style="display:none;max-height:72px;max-width:190px;object-fit:contain;margin-bottom:.5rem;filter:brightness(0) invert(1)">
+            <div style="font-family:var(--font-head);font-size:.95rem;font-weight:800;color:#fff" id="sj-toko">Nama Toko</div>
+            <div style="font-size:.73rem;color:rgba(255,255,255,.5)" id="sj-kontak"></div>
+          </div>
+          <div style="text-align:right">
+            <div class="sj-doc-type" id="lbl_sj_type">SURAT JALAN</div>
+            <div class="sj-doc-sub" id="lbl_sj_sub">Delivery Order</div>
+            <div class="sj-doc-no" id="sj-no-sj">—</div>
+          </div>
+        </div>
+        <div class="sj-strip">
+          <div class="sj-strip-cell"><div class="sj-strip-label" id="lbl_sj_tgl">Tanggal</div><div class="sj-strip-val" id="sj-tgl">—</div></div>
+          <div class="sj-strip-cell"><div class="sj-strip-label" id="lbl_sj_refinv">Ref. Invoice</div><div class="sj-strip-val" id="sj-ref-inv">—</div></div>
+          <div class="sj-strip-cell"><div class="sj-strip-label" id="lbl_sj_kurir">Pengirim</div><div class="sj-strip-val" id="sj-kurir">—</div></div>
+          <div class="sj-strip-cell"><div class="sj-strip-label" id="lbl_sj_nopol">No. Kendaraan</div><div class="sj-strip-val" id="sj-kendaraan">—</div></div>
+        </div>
+        <div class="sj-parties">
+          <div class="sj-party-box">
+            <div class="sj-party-label" id="lbl_sj_shipper">Pengirim / Shipper</div>
+            <div class="sj-party-name" id="sj-pengirim">—</div>
+            <div class="sj-party-detail" id="sj-alamat-pengirim"></div>
+          </div>
+          <div class="sj-party-box">
+            <div class="sj-party-label" id="lbl_sj_consignee">Penerima / Consignee</div>
+            <div class="sj-party-name" id="sj-penerima">—</div>
+            <div class="sj-party-detail" id="sj-alamat-penerima"></div>
+          </div>
+        </div>
+        <div class="sj-table-wrap">
+          <table class="sj-tbl">
+            <thead><tr>
+              <th>#</th><th id="lbl_sj_th_nama">Nama Barang</th>
+              <th id="lbl_sj_th_satuan">Satuan</th><th id="lbl_sj_th_qty">Qty Kirim</th>
+            </tr></thead>
+            <tbody id="sj-items"></tbody>
+          </table>
+        </div>
+        <div class="sj-sign">
+          <div class="sj-sign-box"><div class="sj-sign-title" id="lbl_sign1">Disiapkan Oleh</div><div class="sj-sign-space"></div><div class="sj-sign-name" id="sj-sign-toko">Nama Toko</div></div>
+          <div class="sj-sign-box"><div class="sj-sign-title" id="lbl_sign2">Pengirim</div><div class="sj-sign-space"></div><div class="sj-sign-name" id="sj-sign-kurir">Nama Pengirim</div></div>
+          <div class="sj-sign-box"><div class="sj-sign-title" id="lbl_sign3">Penerima</div><div class="sj-sign-space"></div><div class="sj-sign-name" id="sj-sign-penerima">Nama Penerima</div></div>
+        </div>
+        <div class="sj-footer">
+          <p id="lbl_sj_footer">Dokumen ini sah sebagai bukti pengiriman barang.</p>
+          <p id="sj-footer-tgl"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIWAYAT -->
+  <div class="page" id="page-riwayat">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Riwayat Invoice</div><button class="btn btn-ghost btn-sm" onclick="loadHistory()">🔄 Refresh</button></div>
+      <div id="riwayat-info" style="font-size:.78rem;color:var(--text3);margin-bottom:.75rem"></div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>No. Invoice</th><th>Klien</th><th>Tanggal</th><th>Status</th><th>Total</th><th>Aksi</th></tr></thead><tbody id="riwayat-body"><tr><td colspan="6"><div class="empty"><div class="e-icon">📋</div><p>Belum ada data</p></div></td></tr></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- INVENTORY -->
+  <div class="page" id="page-inventory">
+    <div class="btn-row no-print" style="margin-bottom:1rem">
+      <button class="btn btn-tea" onclick="openAddProduct()">+ Tambah Produk</button>
+      <button class="btn btn-ghost btn-sm" onclick="renderInventory()">🔄 Refresh</button>
+      <button class="btn btn-ghost btn-sm" onclick="cloudSaveProducts()">☁️ Simpan ke Cloud</button>
+    </div>
+    <div class="stats-row" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-value" id="inv-total-produk">0</div><div class="stat-label">Total Produk</div></div>
+      <div class="stat-card"><div class="stat-icon">⚠️</div><div class="stat-value" style="color:var(--red)" id="inv-stok-tipis">0</div><div class="stat-label">Stok Menipis</div></div>
+      <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-value" style="font-size:1rem" id="inv-nilai">Rp 0</div><div class="stat-label">Nilai Inventori</div></div>
+    </div>
+    <div id="inv-product-grid" class="inv-grid"></div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Daftar Produk Lengkap</div></div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>SKU</th><th>Nama Produk</th><th>Kategori</th><th>Harga Jual</th><th>Harga Beli</th><th>Stok</th><th>Min. Stok</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="inv-tbl-body"><tr><td colspan="9"><div class="empty"><div class="e-icon">📦</div><p>Belum ada produk</p></div></td></tr></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- EDIT TEKS INVOICE -->
+  <div class="page" id="page-edit-teks">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">✏️ Edit Teks Invoice</div>
+        <span style="font-size:.75rem;color:var(--tea);background:var(--teabg);border:1px solid var(--teaborder);padding:.2rem .65rem;border-radius:20px;font-weight:600">Semua label bisa diubah</span>
+      </div>
+      <p style="font-size:.82rem;color:var(--text2);margin-bottom:1.25rem">Ubah teks yang tampil di dokumen Invoice dan Surat Jalan sesuai kebutuhan bisnis Anda.</p>
+
+      <div class="et-section">— Header Invoice —</div>
+      <div class="edit-text-grid">
+        <div class="et-row"><span class="et-label">Judul Besar (contoh: INVOICE / FAKTUR)</span><input class="et-input" id="et_doc_type" value="INVOICE"></div>
+        <div class="et-row"><span class="et-label">Sub-judul (contoh: Faktur Pembayaran)</span><input class="et-input" id="et_doc_sub" value="Faktur Pembayaran"></div>
+      </div>
+
+      <div class="et-section">— Strip Info —</div>
+      <div class="edit-text-grid">
+        <div class="et-row"><span class="et-label">Label Tanggal</span><input class="et-input" id="et_strip_tgl" value="Tanggal"></div>
+        <div class="et-row"><span class="et-label">Label Jatuh Tempo</span><input class="et-input" id="et_strip_jatuh" value="Jatuh Tempo"></div>
+        <div class="et-row"><span class="et-label">Label Status</span><input class="et-input" id="et_strip_status" value="Status"></div>
+      </div>
+
+      <div class="et-section">— Bagian Klien & Pembayaran —</div>
+      <div class="edit-text-grid">
+        <div class="et-row"><span class="et-label">Label "Ditagihkan Kepada"</span><input class="et-input" id="et_bill_to" value="Ditagihkan Kepada"></div>
+        <div class="et-row"><span class="et-label">Label "Informasi Pembayaran"</span><input class="et-input" id="et_pay_info" value="Informasi Pembayaran"></div>
+        <div class="et-row"><span class="et-label">Label "Cara Pembayaran"</span><input class="et-input" id="et_cara_bayar" value="Cara Pembayaran"></div>
+        <div class="et-row"><span class="et-label">Label "Catatan"</span><input class="et-input" id="et_catatan_box" value="Catatan"></div>
+      </div>
+
+      <div class="et-section">— Header Kolom Tabel Barang —</div>
+      <div class="edit-text-grid">
+        <div class="et-row"><span class="et-label">Kolom Nama Barang</span><input class="et-input" id="et_th_nama" value="Nama Barang / Jasa"></div>
+        <div class="et-row"><span class="et-label">Kolom Qty</span><input class="et-input" id="et_th_qty" value="Qty"></div>
+        <div class="et-row"><span class="et-label">Kolom Satuan</span><input class="et-input" id="et_th_satuan" value="Satuan"></div>
+        <div class="et-row"><span class="et-label">Kolom Harga</span><input class="et-input" id="et_th_harga" value="Harga (Rp)"></div>
+        <div class="et-row"><span class="et-label">Kolom Subtotal</span><input class="et-input" id="et_th_subtotal" value="Subtotal (Rp)"></div>
+      </div>
+
+      <div class="et-section">— Area Total —</div>
+      <div class="edit-text-grid">
+        <div class="et-row"><span class="et-label">Label Subtotal</span><input class="et-input" id="et_sub" value="Subtotal"></div>
+        <div class="et-row"><span class="et-label">Label Diskon</span><input class="et-input" id="et_dis" value="Diskon"></div>
+        <div class="et-row"><span class="et-label">Label PPN</span><input class="et-input" id="et_ppn" value="PPN 11%"></div>
+        <div class="et-row"><span class="et-label">Label Grand Total</span><input class="et-input" id="et_grand" value="Total Tagihan"></div>
+      </div>
+
+      <div class="et-section">— Footer Invoice —</div>
+      <div class="et-row"><span class="et-label">Teks Footer Dokumen</span><input class="et-input" id="et_footer_text" value="Dokumen ini diterbitkan secara digital dan sah tanpa tanda tangan basah."></div>
+
+      <hr class="divider">
+      <div class="et-section">— Surat Jalan —</div>
+      <div class="edit-text-grid">
+        <div class="et-row"><span class="et-label">Judul Surat Jalan</span><input class="et-input" id="et_sj_type" value="SURAT JALAN"></div>
+        <div class="et-row"><span class="et-label">Sub-judul Surat Jalan</span><input class="et-input" id="et_sj_sub" value="Delivery Order"></div>
+        <div class="et-row"><span class="et-label">Label Pengirim / Shipper</span><input class="et-input" id="et_sj_shipper" value="Pengirim / Shipper"></div>
+        <div class="et-row"><span class="et-label">Label Penerima / Consignee</span><input class="et-input" id="et_sj_consignee" value="Penerima / Consignee"></div>
+        <div class="et-row"><span class="et-label">Kolom Nama Barang (SJ)</span><input class="et-input" id="et_sj_th_nama" value="Nama Barang"></div>
+        <div class="et-row"><span class="et-label">Kolom Satuan (SJ)</span><input class="et-input" id="et_sj_th_satuan" value="Satuan"></div>
+        <div class="et-row"><span class="et-label">Kolom Qty Kirim (SJ)</span><input class="et-input" id="et_sj_th_qty" value="Qty Kirim"></div>
+        <div class="et-row"><span class="et-label">Ref. Invoice (label strip)</span><input class="et-input" id="et_sj_refinv" value="Ref. Invoice"></div>
+        <div class="et-row"><span class="et-label">Label Pengirim (strip)</span><input class="et-input" id="et_sj_kurir" value="Pengirim"></div>
+        <div class="et-row"><span class="et-label">Label No. Kendaraan</span><input class="et-input" id="et_sj_nopol" value="No. Kendaraan"></div>
+        <div class="et-row"><span class="et-label">Tanda Tangan 1</span><input class="et-input" id="et_sign1" value="Disiapkan Oleh"></div>
+        <div class="et-row"><span class="et-label">Tanda Tangan 2</span><input class="et-input" id="et_sign2" value="Pengirim"></div>
+        <div class="et-row"><span class="et-label">Tanda Tangan 3</span><input class="et-input" id="et_sign3" value="Penerima"></div>
+        <div class="et-row"><span class="et-label">Footer Surat Jalan</span><input class="et-input" id="et_sj_footer" value="Dokumen ini sah sebagai bukti pengiriman barang."></div>
+      </div>
+
+      <div class="btn-row" style="margin-top:1.25rem">
+        <button class="btn btn-tea" onclick="applyEditText('invoice')">✅ Terapkan ke Invoice</button>
+        <button class="btn btn-ghost" onclick="applyEditText('sj')">🚚 Terapkan ke Surat Jalan</button>
+        <button class="btn btn-green btn-sm" onclick="saveEditText()">💾 Simpan Preferensi</button>
+        <button class="btn btn-ghost btn-sm" onclick="resetEditText()">↺ Reset Default</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PENGATURAN -->
+  <div class="page" id="page-pengaturan">
+
+    <!-- BRANDING & TEMA -->
+    <div class="card">
+      <div class="card-header"><div class="card-title">🎨 Branding & Tampilan App</div></div>
+      <p style="font-size:.82rem;color:var(--text2);margin-bottom:1.25rem">Ubah nama, logo, dan tema warna aplikasi agar terasa seperti milik bisnis Anda sendiri.</p>
+
+      <div class="form-grid">
+        <div>
+          <label>Nama Aplikasi</label>
+          <input id="brand_name" type="text" placeholder="Invoice Pro" oninput="previewBrand()">
+        </div>
+        <div>
+          <label>Tagline / Sub-judul</label>
+          <input id="brand_sub" type="text" placeholder="Sistem Invoice Bisnis" oninput="previewBrand()">
+        </div>
+      </div>
+
+      <div style="margin-top:1rem">
+        <label>Logo Aplikasi (tampil di sidebar)</label>
+        <div style="display:flex;align-items:center;gap:1rem;margin-top:.4rem">
+          <div class="logo-drop" style="width:120px;min-height:64px;flex-shrink:0" onclick="document.getElementById('brand-logo-file').click()">
+            <img id="brand-logo-prev" style="display:none;max-height:48px;max-width:100px;object-fit:contain" alt="">
+            <span id="brand-logo-ph" class="logo-ph" style="font-size:.72rem">🖼 Upload</span>
+          </div>
+          <div style="font-size:.78rem;color:var(--text3);line-height:1.8">
+            Logo akan tampil di sidebar menggantikan emoji 🐣<br>
+            Format: PNG transparan direkomendasikan<br>
+            <button class="btn btn-ghost btn-sm" style="margin-top:.35rem" onclick="removeBrandLogo()">✕ Hapus Logo</button>
+          </div>
+        </div>
+        <input type="file" id="brand-logo-file" accept=".png,.jpg,.jpeg,.webp,.svg" style="display:none" onchange="handleBrandLogo(this)">
+      </div>
+
+      <hr class="divider">
+      <label style="margin-bottom:.75rem;display:block">Tema Warna</label>
+      <div style="display:flex;gap:.65rem;flex-wrap:wrap;margin-bottom:1rem">
+        <div class="theme-chip active" data-theme="default" onclick="applyTheme('default')" title="Biru Telur Asin">
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#0f1923,#89CDD3)"></div>
+          <span>Teal</span>
+        </div>
+        <div class="theme-chip" data-theme="purple" onclick="applyTheme('purple')" title="Midnight Purple">
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#13101f,#b48cff)"></div>
+          <span>Purple</span>
+        </div>
+        <div class="theme-chip" data-theme="orange" onclick="applyTheme('orange')" title="Sunset Orange">
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#1f1208,#ff9a4a)"></div>
+          <span>Sunset</span>
+        </div>
+        <div class="theme-chip" data-theme="green" onclick="applyTheme('green')" title="Forest Green">
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#0a1a0f,#4ad87a)"></div>
+          <span>Forest</span>
+        </div>
+        <div class="theme-chip" data-theme="pink" onclick="applyTheme('pink')" title="Rose Pink">
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#1f0f18,#ff6aaa)"></div>
+          <span>Rose</span>
+        </div>
+        <div class="theme-chip" data-theme="light" onclick="applyTheme('light')" title="Light Mode">
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#f0f4f8,#0e8a9e)"></div>
+          <span>Light</span>
+        </div>
+        <div class="theme-chip" data-theme="custom" onclick="applyTheme('custom')" title="Warna Custom">
+          <div class="theme-swatch" id="custom-swatch" style="background:linear-gradient(135deg,#1a1a2e,#e94560)">
+            <span style="font-size:.9rem">✏️</span>
+          </div>
+          <span>Custom</span>
+        </div>
+      </div>
+
+      <!-- Custom color picker (hanya muncul saat pilih Custom) -->
+      <div id="custom-color-panel" style="display:none;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-bottom:1rem">
+        <p style="font-size:.76rem;color:var(--text2);margin-bottom:.85rem;font-weight:600">Pilih warna aksen utama (accent color):</p>
+        <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap">
+          <div>
+            <label style="margin-bottom:.3rem">Warna Aksen</label>
+            <input type="color" id="custom-accent" value="#e94560" style="width:56px;height:36px;padding:.15rem;cursor:pointer" onchange="applyCustomColor()">
+          </div>
+          <div>
+            <label style="margin-bottom:.3rem">Warna Background</label>
+            <input type="color" id="custom-bg" value="#1a1a2e" style="width:56px;height:36px;padding:.15rem;cursor:pointer" onchange="applyCustomColor()">
+          </div>
+          <div style="font-size:.75rem;color:var(--text3)">Warna background & aksen<br>akan digenerate otomatis.</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-tea" onclick="saveBranding()">💾 Simpan Branding</button>
+        <button class="btn btn-ghost btn-sm" onclick="resetBranding()">↺ Reset Default</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-title">🤖 AI Assistant — Gemini API Key</div></div>
+      <p style="font-size:.82rem;color:var(--text2);margin-bottom:.75rem">Masukkan Gemini API Key untuk mengaktifkan fitur AI. <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--tea)">Dapatkan key gratis →</a></p>
+      <div class="form-grid">
+        <div><label>Gemini API Key</label><input id="gemini_key2" type="password" placeholder="AIzaSy..." oninput="syncGeminiKey()"></div>
+      </div>
+      <div class="btn-row" style="margin-top:.75rem">
+        <button class="btn btn-tea btn-sm" onclick="goto('ai-assistant')">🤖 Buka AI Assistant</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Koneksi Database Cloud (Supabase)</div></div>
+      <p style="font-size:.82rem;color:var(--text2);margin-bottom:1rem">Hubungkan ke Supabase untuk menyimpan data invoice dan inventori ke cloud secara aman.</p>
+      <div class="form-grid">
+        <div><label>Supabase URL</label><input id="sb_url" type="text" placeholder="https://xxxxx.supabase.co" oninput="saveCreds()"></div>
+        <div><label>Supabase Anon Key</label><input id="sb_key" type="password" placeholder="eyJhbGc..." oninput="saveCreds()"></div>
+      </div>
+      <div class="btn-row" style="margin-top:.75rem">
+        <button class="btn btn-ghost btn-sm" onclick="testConn()">🔌 Tes Koneksi</button>
+        <span id="conn-status" style="font-size:.8rem;color:var(--text3)">● Belum diuji</span>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-top:1rem">
+        <p style="font-size:.76rem;font-weight:700;color:var(--text2);margin-bottom:.5rem">SQL Setup:</p>
+        <pre style="font-size:.72rem;color:var(--text2);overflow-x:auto;line-height:1.6">CREATE TABLE invoices (id uuid DEFAULT gen_random_uuid() PRIMARY KEY, no_invoice TEXT UNIQUE, nama_klien TEXT, alamat_klien TEXT, tanggal DATE, jatuh_tempo DATE, grand_total NUMERIC, status TEXT, kurir TEXT, kendaraan TEXT, catatan TEXT, created_at TIMESTAMPTZ DEFAULT now());
+CREATE TABLE invoice_items (id uuid DEFAULT gen_random_uuid() PRIMARY KEY, invoice_id uuid REFERENCES invoices(id) ON DELETE CASCADE, nama_barang TEXT, qty NUMERIC, satuan TEXT, harga_satuan NUMERIC, subtotal NUMERIC);
+CREATE TABLE products (id uuid DEFAULT gen_random_uuid() PRIMARY KEY, sku TEXT UNIQUE, nama TEXT, kategori TEXT, harga_jual NUMERIC, harga_beli NUMERIC, stok INTEGER, min_stok INTEGER DEFAULT 5, satuan TEXT, created_at TIMESTAMPTZ DEFAULT now());</pre>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Tentang Aplikasi</div></div>
+      <div style="font-size:.85rem;color:var(--text2);line-height:2">
+        <p>Versi: <strong style="color:var(--text)">4.0 — Final Pro Edition</strong></p>
+        <p>Tema: <strong style="color:var(--tea)">#89CDD3 Biru Telur Asin</strong></p>
+        <p>Fitur: Invoice + Surat Jalan + Inventori + Edit Teks + AI (Gemini) + Cloud Supabase</p>
+        <p>Memenuhi 8 Pilar SOP/IT-FIN/2026/06/001</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI ASSISTANT PAGE -->
+  <div class="page" id="page-ai-assistant">
+    <div class="card" style="margin-bottom:.75rem">
+      <div class="card-header">
+        <div class="card-title">🤖 AI Business Assistant</div>
+        <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
+          <span style="font-size:.75rem;color:var(--tea);background:var(--teabg);border:1px solid var(--teaborder);padding:.2rem .65rem;border-radius:20px">Powered by Gemini</span>
+        </div>
+      </div>
+      <p style="font-size:.82rem;color:var(--text2);margin-bottom:1rem">Tanya apapun tentang invoice, keuangan, bisnis, atau minta AI membantu menulis catatan faktur, analisis tagihan, dll.</p>
+      <div>
+        <label>Gemini API Key</label>
+        <div style="display:flex;gap:.5rem">
+          <input id="gemini_key" type="password" placeholder="AIzaSy..." oninput="saveGeminiKey()" style="flex:1">
+          <a href="https://aistudio.google.com/app/apikey" target="_blank" class="btn btn-ghost btn-sm">Dapatkan Key →</a>
+        </div>
+        <p style="font-size:.72rem;color:var(--text3);margin-top:.3rem">Key disimpan di browser Anda saja, tidak dikirim ke server kami.</p>
+      </div>
+      <div style="margin-top:.75rem;display:flex;gap:.5rem;flex-wrap:wrap">
+        <button class="btn btn-ghost btn-sm" onclick="aiQuick('Buatkan catatan faktur yang sopan dan profesional untuk klien')">📝 Catatan Faktur</button>
+        <button class="btn btn-ghost btn-sm" onclick="aiQuick('Analisa kondisi keuangan dari data invoice saya: total tagihan '+document.getElementById('dash-total').textContent+', lunas '+document.getElementById('dash-revenue').textContent)">📊 Analisa Keuangan</button>
+        <button class="btn btn-ghost btn-sm" onclick="aiQuick('Berikan tips menagih piutang yang sudah lama jatuh tempo dengan cara yang profesional')">💡 Tips Penagihan</button>
+        <button class="btn btn-ghost btn-sm" onclick="aiQuick('Buat template pesan WhatsApp penagihan yang sopan dan efektif')">💬 Template WA</button>
+        <button class="btn btn-ghost btn-sm" onclick="aiQuick('Jelaskan cara menghitung PPN 11% dan kapan perlu dikena PPN')">🧮 Hitung PPN</button>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;height:420px">
+      <div id="ai-chat" style="flex:1;overflow-y:auto;padding:.5rem 0;display:flex;flex-direction:column;gap:.75rem">
+        <div style="text-align:center;color:var(--text3);font-size:.82rem;padding:2rem">Mulai chat dengan AI Assistant 👋<br>Masukkan Gemini API Key di atas untuk memulai.</div>
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:.75rem;display:flex;gap:.5rem">
+        <textarea id="ai-input" placeholder="Tanya apapun tentang bisnis, invoice, atau keuangan..." style="flex:1;min-height:48px;max-height:120px;resize:none;padding:.55rem .75rem;font-size:.85rem" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAI();}"></textarea>
+        <button class="btn btn-tea" onclick="sendAI()" id="ai-send-btn" style="align-self:flex-end;height:48px">Kirim</button>
+      </div>
+    </div>
+  </div>
+
+  </div>
+</div>
+</div>
+
+<div id="toast"></div>
+
+<!-- MODAL PRODUK -->
+<datalist id="kat-list"></datalist>
+<div class="modal-overlay" id="modal-product">
+  <div class="modal">
+    <div class="modal-title"><span id="modal-prod-title">Tambah Produk</span><span class="modal-close" onclick="closeModal('modal-product')">✕</span></div>
+    <input type="hidden" id="mp_id">
+    <div class="form-grid">
+      <div>
+        <label>SKU (Auto-generate)</label>
+        <div style="display:flex;gap:.4rem;align-items:center">
+          <input id="mp_sku" type="text" placeholder="SKU-XXXXX" style="font-family:monospace;font-weight:700;color:var(--tea)">
+          <button class="btn btn-ghost btn-sm" onclick="genSKU()" title="Generate ulang SKU" style="flex-shrink:0;padding:.45rem .55rem">⟳</button>
+        </div>
+      </div>
+      <div><label>Nama Produk</label><input id="mp_nama" type="text" placeholder="Nama barang"></div>
+      <div>
+        <label>Kategori <span style="font-size:.68rem;color:var(--tea)">(ketik atau pilih)</span></label>
+        <div style="display:flex;gap:.4rem">
+          <input id="mp_kat" type="text" list="kat-list" placeholder="Elektronik, Pakaian...">
+          <button class="btn btn-ghost btn-sm" onclick="addKatFav()" title="Simpan kategori ini" style="flex-shrink:0;padding:.45rem .55rem">★</button>
+        </div>
+      </div>
+      <div>
+        <label>Gambar Produk (ikon/foto)</label>
+        <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
+          <div id="mp_icon_preview" style="width:44px;height:44px;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;background:var(--bg3);cursor:pointer" onclick="document.getElementById('mp_img_file').click()">📦</div>
+          <input type="file" id="mp_img_file" accept=".png,.jpg,.jpeg,.webp" style="display:none" onchange="handleProductImage(this)">
+          <div>
+            <div style="font-size:.72rem;color:var(--text2);margin-bottom:.2rem">Pilih emoji atau upload foto</div>
+            <div id="mp_emoji_row" style="display:flex;gap:.25rem;flex-wrap:wrap">
+              <span onclick="setProductEmoji('📦')" style="cursor:pointer;font-size:1.3rem;padding:.15rem">📦</span>
+              <span onclick="setProductEmoji('🛍️')" style="cursor:pointer;font-size:1.3rem;padding:.15rem">🛍️</span>
+              <span onclick="setProductEmoji('🔧')" style="cursor:pointer;font-size:1.3rem;padding:.15rem">🔧</span>
+              <span onclick="setProductEmoji('💡')" style="cursor:pointer;font-size:1.3rem;padding:.15rem">💡</span>
+              <span onclick="setProductEmoji('👕')" style="cursor:pointer;font-size:1.3rem;padding:.15rem">👕</span>
+              <span onclick="setProductEmoji('🍎')" style="cursor:pointer;font-size:1.3rem;padding:.15rem">🍎</span>
+              <span onclick="setProductEmoji('📱')" style="cursor:pointer;font-size:1.3rem;padding:.15rem">📱</span>
+              <span onclick="setProductEmoji('🏠')" style="cursor:pointer;font-size:1.3rem;padding:.15rem">🏠</span>
+              <span onclick="setProductEmoji('🚗')" style="cursor:pointer;font-size:1.3rem;padding:.15rem">🚗</span>
+              <span onclick="setProductEmoji('💊')" style="cursor:pointer;font-size:1.3rem;padding:.15rem">💊</span>
+              <span onclick="setProductEmoji('⚽')" style="cursor:pointer;font-size:1.3rem;padding:.15rem">⚽</span>
+              <span onclick="setProductEmoji('🎮')" style="cursor:pointer;font-size:1.3rem;padding:.15rem">🎮</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div><label>Satuan</label><input id="mp_satuan" type="text" placeholder="pcs / kg / lusin"></div>
+      <div><label>Harga Jual (Rp)</label><input id="mp_jual" type="number" min="0" value="0"></div>
+      <div><label>Harga Beli (Rp)</label><input id="mp_beli" type="number" min="0" value="0"></div>
+      <div><label>Stok Awal</label><input id="mp_stok" type="number" min="0" value="0"></div>
+      <div><label>Min. Stok (alert)</label><input id="mp_min" type="number" min="0" value="5"></div>
+    </div>
+    <div class="btn-row" style="margin-top:1rem">
+      <button class="btn btn-tea" onclick="saveProduct()">💾 Simpan Produk</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-product')">Batal</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PICK INVENTORY -->
+<div class="modal-overlay" id="modal-pick-inv">
+  <div class="modal">
+    <div class="modal-title"><span>Pilih Produk dari Inventori</span><span class="modal-close" onclick="closeModal('modal-pick-inv')">✕</span></div>
+    <div id="pick-inv-list"></div>
+  </div>
+</div>
+
+<script>
+let logoB64='', items=[], products=[], savedInvoices=[], deferredPrompt=null;
+
+// ══════════════════════════════════════════════════════
+//  UNDO / REDO ENGINE
+//  Snapshot seluruh state app: items, invoices, products,
+//  semua field form, dan logo.
+// ══════════════════════════════════════════════════════
+const FORM_FIELDS = [
+  's_nama_toko','s_kota','s_alamat','s_hp','s_bank','s_rek','s_atasn',
+  'f_no','f_tgl','f_jatuh','f_klien','f_alamat_klien','f_wa_klien',
+  'f_status','f_ppn','f_diskon','f_kurir','f_kendaraan','f_catatan'
+];
+
+let undoStack = [], redoStack = [];
+const MAX_HISTORY = 50;
+
+function captureSnapshot(label=''){
+  const fields={};
+  FORM_FIELDS.forEach(id=>{const el=document.getElementById(id);if(el)fields[id]=el.value;});
+  return {
+    label,
+    ts: Date.now(),
+    items: JSON.parse(JSON.stringify(items)),
+    savedInvoices: JSON.parse(JSON.stringify(savedInvoices)),
+    products: JSON.parse(JSON.stringify(products)),
+    logoB64,
+    fields
+  };
+}
+
+function pushUndo(label=''){
+  undoStack.push(captureSnapshot(label));
+  if(undoStack.length>MAX_HISTORY) undoStack.shift();
+  redoStack=[];
+  updateUndoRedoUI();
+}
+
+function applySnapshot(snap){
+  items = JSON.parse(JSON.stringify(snap.items));
+  savedInvoices = JSON.parse(JSON.stringify(snap.savedInvoices));
+  products = JSON.parse(JSON.stringify(snap.products));
+  logoB64 = snap.logoB64||'';
+  FORM_FIELDS.forEach(id=>{const el=document.getElementById(id);if(el&&snap.fields[id]!==undefined)el.value=snap.fields[id];});
+  // restore logo display
+  const imgEl=document.getElementById('logo-prev'),phEl=document.getElementById('logo-ph');
+  if(logoB64&&imgEl){imgEl.src=logoB64;imgEl.style.display='block';if(phEl)phEl.style.display='none';}
+  else if(imgEl){imgEl.style.display='none';if(phEl)phEl.style.display='block';}
+  renderItemsTable(); recalc(); renderInventory(); refreshDashboard(); loadHistory();
+  updateUndoRedoUI();
+}
+
+function undo(){
+  if(!undoStack.length){showToast('Tidak ada yang bisa di-undo','warn');return;}
+  redoStack.push(captureSnapshot('redo'));
+  const snap=undoStack.pop();
+  applySnapshot(snap);
+  showToast(`↩ Undo: ${snap.label||'perubahan terakhir'}`,'warn');
+}
+
+function redo(){
+  if(!redoStack.length){showToast('Tidak ada yang bisa di-redo','warn');return;}
+  undoStack.push(captureSnapshot('undo'));
+  const snap=redoStack.pop();
+  applySnapshot(snap);
+  showToast(`↪ Redo: ${snap.label||'perubahan'}`,'success');
+}
+
+function updateUndoRedoUI(){
+  const btnUndo=document.getElementById('btn-undo'),btnRedo=document.getElementById('btn-redo');
+  if(btnUndo){
+    btnUndo.disabled=undoStack.length===0;
+    btnUndo.title=undoStack.length?`Undo: ${undoStack[undoStack.length-1].label||'?'} (${undoStack.length})`:'Tidak ada riwayat';
+  }
+  if(btnRedo){
+    btnRedo.disabled=redoStack.length===0;
+    btnRedo.title=redoStack.length?`Redo: ${redoStack[redoStack.length-1].label||'?'} (${redoStack.length})`:'Tidak ada redo';
+  }
+}
+
+// Keyboard shortcut Ctrl+Z / Ctrl+Y
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key==='z'){e.preventDefault();undo();}
+  if((e.ctrlKey||e.metaKey)&&(e.key==='y'||(e.shiftKey&&e.key==='z'))){e.preventDefault();redo();}
+});
+
+// ── Simpan & Load data TOKO ke localStorage ──────────────────────────────
+const TOKO_FIELDS = ['s_nama_toko','s_kota','s_alamat','s_hp','s_bank','s_rek','s_atasn'];
+
+function saveTokoData(){
+  const toko={};
+  TOKO_FIELDS.forEach(id=>{const el=document.getElementById(id);if(el)toko[id]=el.value;});
+  toko._logo=logoB64;
+  localStorage.setItem('inv_toko',JSON.stringify(toko));
+}
+
+function loadTokoData(){
+  const saved=JSON.parse(localStorage.getItem('inv_toko')||'{}');
+  TOKO_FIELDS.forEach(id=>{const el=document.getElementById(id);if(el&&saved[id]!==undefined)el.value=saved[id];});
+  if(saved._logo&&saved._logo.length>10){logoB64=saved._logo;const img=document.getElementById('logo-prev');if(img){img.src=logoB64;img.style.display='block';document.getElementById('logo-ph').style.display='none';}}
+}
+
+function initTokoAutoSave(){
+  TOKO_FIELDS.forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('input',()=>saveTokoData());});
+}
+
+const DEFAULT_LABELS = {
+  et_doc_type:'INVOICE', et_doc_sub:'Faktur Pembayaran',
+  et_strip_tgl:'Tanggal', et_strip_jatuh:'Jatuh Tempo', et_strip_status:'Status',
+  et_bill_to:'Ditagihkan Kepada', et_pay_info:'Informasi Pembayaran',
+  et_cara_bayar:'Cara Pembayaran', et_catatan_box:'Catatan',
+  et_th_nama:'Nama Barang / Jasa', et_th_qty:'Qty', et_th_satuan:'Satuan',
+  et_th_harga:'Harga (Rp)', et_th_subtotal:'Subtotal (Rp)',
+  et_sub:'Subtotal', et_dis:'Diskon', et_ppn:'PPN 11%', et_grand:'Total Tagihan',
+  et_footer_text:'Dokumen ini diterbitkan secara digital dan sah tanpa tanda tangan basah.',
+  et_sj_type:'SURAT JALAN', et_sj_sub:'Delivery Order',
+  et_sj_shipper:'Pengirim / Shipper', et_sj_consignee:'Penerima / Consignee',
+  et_sj_th_nama:'Nama Barang', et_sj_th_satuan:'Satuan', et_sj_th_qty:'Qty Kirim',
+  et_sj_refinv:'Ref. Invoice', et_sj_kurir:'Pengirim', et_sj_nopol:'No. Kendaraan',
+  et_sign1:'Disiapkan Oleh', et_sign2:'Pengirim', et_sign3:'Penerima',
+  et_sj_footer:'Dokumen ini sah sebagai bukti pengiriman barang.'
+};
+
+// map input id → document label id
+const LABEL_MAP = {
+  et_doc_type:'lbl_doc_type', et_doc_sub:'lbl_doc_sub',
+  et_strip_tgl:'lbl_strip_tgl', et_strip_jatuh:'lbl_strip_jatuh', et_strip_status:'lbl_strip_status',
+  et_bill_to:'lbl_bill_to', et_pay_info:'lbl_pay_info',
+  et_cara_bayar:'lbl_cara_bayar', et_catatan_box:'lbl_catatan_box',
+  et_th_nama:'lbl_th_nama', et_th_qty:'lbl_th_qty', et_th_satuan:'lbl_th_satuan',
+  et_th_harga:'lbl_th_harga', et_th_subtotal:'lbl_th_subtotal',
+  et_sub:'lbl_sub', et_dis:'lbl_dis', et_ppn:'lbl_ppn', et_grand:'lbl_grand',
+  et_footer_text:'lbl_footer_text',
+  et_sj_type:'lbl_sj_type', et_sj_sub:'lbl_sj_sub',
+  et_sj_shipper:'lbl_sj_shipper', et_sj_consignee:'lbl_sj_consignee',
+  et_sj_th_nama:'lbl_sj_th_nama', et_sj_th_satuan:'lbl_sj_th_satuan', et_sj_th_qty:'lbl_sj_th_qty',
+  et_sj_refinv:'lbl_sj_refinv', et_sj_kurir:'lbl_sj_kurir', et_sj_nopol:'lbl_sj_nopol',
+  et_sign1:'lbl_sign1', et_sign2:'lbl_sign2', et_sign3:'lbl_sign3',
+  et_sj_footer:'lbl_sj_footer'
+};
+
+// totals panel sync map
+const PANEL_MAP = {et_sub:'tp_sub', et_dis:'tp_dis', et_ppn:'tp_ppn', et_grand:'tp_grand'};
+
+window.addEventListener('load', () => {
+  loadLocal(); generateNo(); setDates();
+  items=[]; addItem();
+  loadTokoData(); initTokoAutoSave();
+  loadCreds(); loadEditTextPrefs();
+  loadTheme(); loadBranding();
+  renderInventory(); refreshDashboard(); registerPWA();
+  updateUndoRedoUI();
+  refreshKatList();
+  if(window.innerWidth<=700){document.getElementById('menu-btn').style.display='flex';}
+  loadGeminiKey();
+  // Init nav history
+  navHistory=['dashboard']; navPos=0;
+  _updateNavBtns();
+  // Setup undo-redo bar visibility
+  const urBar=document.getElementById('undo-redo-bar');
+  if(urBar)urBar.style.display='none';
+});
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); deferredPrompt = e;
+  document.getElementById('btn-install').classList.add('visible');
+});
+
+function toggleSidebar(){ const s=document.getElementById('sidebar'); s.classList.toggle('open'); const ov=document.getElementById('sidebar-overlay'); if(s.classList.contains('open'))ov.classList.add('visible'); else ov.classList.remove('visible'); }function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.remove('visible');}
+function gotoMobile(name){goto(name);document.querySelectorAll('.mbn-item').forEach(b=>{const oc=b.getAttribute('onclick');if(oc&&oc.includes(`'${name}'`))b.classList.add('active');else b.classList.remove('active');});}
+// Override toggleSidebar to also show overlay
+
+
+function registerPWA(){
+  if('serviceWorker' in navigator){
+    const sw=`const C='inv-v3';self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.add('/'))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
+    navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw],{type:'application/javascript'}))).catch(()=>{});
+  }
+  const mf={name:'Invoice Pro',short_name:'Invoice Pro',start_url:location.href,display:'standalone',background_color:'#0f1923',theme_color:'#0f1923',icons:[{src:`data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230f1923' rx='20'/><text y='.9em' font-size='80'>🐣</text></svg>`,sizes:'192x192',type:'image/svg+xml'}]};
+  const ml=document.getElementById('manifest-link');
+  ml.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/manifest+json'}));
+  ml.rel='manifest';
+}
+
+function installPWA(){
+  if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('btn-install').classList.remove('visible');});}
+  else showToast('Buka di Chrome/Edge lalu pilih "Install Aplikasi"','warn');
+}
+
+const pageTitles={'dashboard':'Dashboard','buat-invoice':'Buat Invoice','preview-invoice':'Preview Invoice','surat-jalan':'Surat Jalan','riwayat':'Riwayat Invoice','inventory':'Inventori Barang','edit-teks':'Edit Teks Invoice','pengaturan':'Pengaturan','ai-assistant':'AI Assistant'};
+let navHistory=[], navPos=-1, _navLock=false;
+function goto(name, pushHist=true){
+  if(pushHist && !_navLock){
+    if(navPos<navHistory.length-1) navHistory=navHistory.slice(0,navPos+1);
+    navHistory.push(name); navPos=navHistory.length-1;
+  }
+  _updateNavBtns();
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const pg=document.getElementById(`page-${name}`);
+  if(pg)pg.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    const oc=n.getAttribute('onclick')||'';
+    if(oc.includes(`'${name}'`))n.classList.add('active');
+  });
+  document.getElementById('page-title').textContent=pageTitles[name]||name;
+  // Show undo/redo only on edit pages
+  const editPages=['buat-invoice','edit-teks','inventory'];
+  const urBar=document.getElementById('undo-redo-bar');
+  if(urBar) urBar.style.display=editPages.includes(name)?'flex':'none';
+  if(name==='preview-invoice')renderInvoice();
+  if(name==='surat-jalan')renderSJ();
+  if(name==='riwayat')loadHistory();
+  if(name==='inventory')renderInventory();
+  if(name==='dashboard')refreshDashboard();
+  if(window.innerWidth<=700)document.getElementById('sidebar').classList.remove('open');
+}
+function navBack(){
+  if(navPos<=0)return;
+  navPos--; _navLock=true; goto(navHistory[navPos],false); _navLock=false; _updateNavBtns();
+}
+function navForward(){
+  if(navPos>=navHistory.length-1)return;
+  navPos++; _navLock=true; goto(navHistory[navPos],false); _navLock=false; _updateNavBtns();
+}
+function _updateNavBtns(){
+  const b=document.getElementById('btn-nav-back'),f=document.getElementById('btn-nav-fwd');
+  if(b) b.disabled=navPos<=0;
+  if(f) f.disabled=navPos>=navHistory.length-1;
+}
+
+function v(id){return document.getElementById(id)?.value||'';}
+function generateNo(){
+  const d=new Date();
+  document.getElementById('f_no').value=`INV-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${Math.floor(1000+Math.random()*9000)}`;
+}
+function setDates(){
+  const today=new Date(),fmt=d=>d.toISOString().split('T')[0];
+  document.getElementById('f_tgl').value=fmt(today);
+  const due=new Date(today);due.setDate(due.getDate()+14);
+  document.getElementById('f_jatuh').value=fmt(due);
+}
+
+function handleLogo(input){
+  const file=input.files[0];if(!file)return;
+  if(!['image/png','image/jpeg','image/webp'].includes(file.type)){showToast('Format PNG/JPG/WebP saja','error');return;}
+  const r=new FileReader();r.onload=e=>{logoB64=e.target.result;document.getElementById('logo-prev').src=logoB64;document.getElementById('logo-prev').style.display='block';document.getElementById('logo-ph').style.display='none';saveTokoData();};r.readAsDataURL(file);
+}
+
+function addItem(nama='',qty=1,satuan='pcs',harga=0){
+  if(nama||harga) pushUndo('Tambah item');
+  items.push({id:Date.now()+Math.random(),nama,qty,satuan,harga});renderItemsTable();
+}
+function removeItem(id){
+  pushUndo('Hapus item');
+  items=items.filter(i=>i.id!==id);renderItemsTable();recalc();
+}
+let _updateTimer=null;
+function updateItem(id,field,val){
+  const it=items.find(i=>i.id===id);if(!it)return;
+  clearTimeout(_updateTimer);
+  _updateTimer=setTimeout(()=>pushUndo(`Edit item: ${field}`),800);
+  it[field]=(field==='nama'||field==='satuan')?val:(parseFloat(val)||0);
+  const el=document.getElementById(`sub-${it.id}`);if(el)el.textContent=rpFmt(it.qty*it.harga);
+  recalc();
+}
+function renderItemsTable(){
+  const tbody=document.getElementById('items-body');
+  if(!items.length){tbody.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--text3);padding:1rem;font-size:.82rem">Belum ada item</td></tr>';return;}
+  tbody.innerHTML=items.map(it=>`<tr>
+    <td><input type="text" value="${esc(it.nama)}" placeholder="Nama barang/jasa" oninput="updateItem(${it.id},'nama',this.value)" style="min-width:140px"></td>
+    <td><input type="number" value="${it.qty}" min="1" oninput="updateItem(${it.id},'qty',this.value)" style="width:58px;text-align:center"></td>
+    <td><input type="text" value="${esc(it.satuan)}" placeholder="pcs" oninput="updateItem(${it.id},'satuan',this.value)" style="width:68px"></td>
+    <td><input type="number" value="${it.harga}" min="0" oninput="updateItem(${it.id},'harga',this.value)" style="width:110px"></td>
+    <td style="font-weight:700;color:var(--tea);text-align:right" id="sub-${it.id}">${rpFmt(it.qty*it.harga)}</td>
+    <td><button class="item-del" onclick="removeItem(${it.id})">✕</button></td>
+  </tr>`).join('');
+}
+
+function recalc(){
+  let sub=items.reduce((s,i)=>s+i.qty*i.harga,0);
+  const dis=parseFloat(v('f_diskon'))||0,usePPN=v('f_ppn')==='yes';
+  const base=sub-dis,ppn=usePPN?base*0.11:0,grand=base+ppn;
+  document.getElementById('t_sub').textContent=rpFmt(sub);
+  document.getElementById('t_dis').textContent='- '+rpFmt(dis);
+  document.getElementById('t_ppn').textContent=usePPN?rpFmt(ppn):'—';
+  document.getElementById('t_grand').textContent=rpFmt(grand);
+  return{sub,dis,ppn,grand,usePPN};
+}
+
+function applyLabelsNow(){
+  Object.keys(LABEL_MAP).forEach(etId=>{
+    const inp=document.getElementById(etId);
+    const val=inp?inp.value:(DEFAULT_LABELS[etId]||'');
+    const el=document.getElementById(LABEL_MAP[etId]);
+    if(el)el.textContent=val;
+    if(PANEL_MAP[etId]){const pe=document.getElementById(PANEL_MAP[etId]);if(pe)pe.textContent=val;}
+  });
+}
+
+function renderInvoice(){
+  const{sub,dis,ppn,grand,usePPN}=recalc();
+  applyLabelsNow();
+  const setT=(id,t)=>{const el=document.getElementById(id);if(el)el.textContent=t||'';};
+  const setH=(id,h)=>{const el=document.getElementById(id);if(el)el.innerHTML=h;};
+  if(logoB64){document.getElementById('dv-logo').src=logoB64;document.getElementById('dv-logo').style.display='block';}
+  else document.getElementById('dv-logo').style.display='none';
+  setT('dv-toko',v('s_nama_toko')||'Nama Toko');
+  setT('dv-alamat',v('s_alamat')+(v('s_kota')?', '+v('s_kota'):''));
+  setT('dv-kontak',v('s_hp'));
+  setT('dv-no',v('f_no'));
+  setT('dv-tgl',v('f_tgl')?fmtDate(v('f_tgl')):'—');
+  setT('dv-jatuh',v('f_jatuh')?fmtDate(v('f_jatuh')):'—');
+  setT('dv-klien',v('f_klien')||'—');
+  setT('dv-alamat-klien',v('f_alamat_klien'));
+  setT('dv-bank',v('s_bank')||'—');
+  setT('dv-rek',v('s_rek')?v('s_rek')+' a/n '+v('s_atasn'):'');
+  setT('dv-pay-bank',v('s_bank')||'—');
+  setT('dv-pay-rek',v('s_rek')?v('s_rek')+' a/n '+v('s_atasn'):'');
+  setT('dv-catatan',v('f_catatan')||'Terima kasih atas kepercayaan Anda.');
+  setT('dv-sign1-name',v('s_nama_toko')||'—');
+  setT('dv-sign2-name',v('f_klien')||'—');
+  setT('dv-sign3-name','(                              )');
+  setT('dv-sub',rpFmt(sub));setT('dv-dis','- '+rpFmt(dis));
+  setT('dv-ppn',usePPN?rpFmt(ppn):'—');setT('dv-grand',rpFmt(grand));
+  document.getElementById('dw-text').textContent=v('s_nama_toko')||'INVOICE';
+  const sm={paid:['paid','✓ Lunas'],unpaid:['unpaid','⚠ Belum Lunas'],partial:['partial','⏳ Sebagian']};
+  const[sc,sl]=sm[v('f_status')]||sm.unpaid;
+  setH('dv-status-pill',`<span class="inv-status-pill ${sc}">${sl}</span>`);
+  setH('dv-status-ribbon',`<span class="inv-status-pill ${sc}">${sl}</span>`);
+  const rows=items.filter(i=>i.nama||i.harga).map((it,idx)=>`<tr>
+    <td class="row-no">${idx+1}</td><td>${esc(it.nama)}</td>
+    <td>${it.qty}</td><td>${esc(it.satuan)}</td>
+    <td>${rpFmt(it.harga)}</td><td style="font-weight:700">${rpFmt(it.qty*it.harga)}</td>
+  </tr>`).join('')||'<tr><td colspan="6" style="text-align:center;color:#7a9aa8;font-size:.82rem;padding:1rem">Belum ada item</td></tr>';
+  setH('dv-items',rows);
+}
+
+function renderSJ(){
+  applyLabelsNow();
+  const setT=(id,t)=>{const el=document.getElementById(id);if(el)el.textContent=t||'';};
+  if(logoB64){document.getElementById('sj-logo').src=logoB64;document.getElementById('sj-logo').style.display='block';}
+  else document.getElementById('sj-logo').style.display='none';
+  setT('sj-toko',v('s_nama_toko')||'Nama Toko');
+  setT('sj-kontak',[v('s_alamat'),v('s_kota'),v('s_hp')].filter(Boolean).join(' | '));
+  setT('sj-no-sj',v('f_no').replace('INV-','SJ-'));
+  setT('sj-tgl',v('f_tgl')?fmtDate(v('f_tgl')):'—');
+  setT('sj-ref-inv',v('f_no')||'—');
+  setT('sj-kurir',v('f_kurir')||'—');
+  setT('sj-kendaraan',v('f_kendaraan')||'—');
+  setT('sj-pengirim',v('s_nama_toko')||'—');
+  setT('sj-alamat-pengirim',[v('s_alamat'),v('s_kota')].filter(Boolean).join(', '));
+  setT('sj-penerima',v('f_klien')||'—');
+  setT('sj-alamat-penerima',v('f_alamat_klien')||'—');
+  setT('sj-sign-toko',v('s_nama_toko')||'Toko');
+  setT('sj-sign-kurir',v('f_kurir')||'Pengirim');
+  setT('sj-sign-penerima',v('f_klien')||'Penerima');
+  document.getElementById('sj-footer-tgl').textContent='Dicetak: '+new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  const rows=items.filter(i=>i.nama||i.qty).map((it,idx)=>`<tr>
+    <td style="color:#89CDD3;font-weight:800">${idx+1}</td>
+    <td>${esc(it.nama)}</td><td>${esc(it.satuan)}</td><td>${it.qty}</td>
+  </tr>`).join('')||'<tr><td colspan="4" style="text-align:center;color:#9ca3af;font-size:.82rem;padding:1rem">Belum ada item</td></tr>';
+  document.getElementById('sj-items').innerHTML=rows;
+}
+
+function applyEditText(target){
+  applyLabelsNow();
+  if(target==='invoice'){showToast('✅ Teks diterapkan ke Invoice','success');goto('preview-invoice');}
+  else{showToast('✅ Teks diterapkan ke Surat Jalan','success');goto('surat-jalan');}
+}
+
+function saveEditText(){
+  const prefs={};
+  Object.keys(DEFAULT_LABELS).forEach(id=>{const el=document.getElementById(id);if(el)prefs[id]=el.value;});
+  localStorage.setItem('inv_labels',JSON.stringify(prefs));
+  showToast('💾 Preferensi teks disimpan','success');
+}
+
+function loadEditTextPrefs(){
+  const saved=JSON.parse(localStorage.getItem('inv_labels')||'{}');
+  Object.keys(DEFAULT_LABELS).forEach(id=>{
+    if(saved[id]!==undefined){const el=document.getElementById(id);if(el)el.value=saved[id];}
+  });
+  applyLabelsNow();
+}
+
+function resetEditText(){
+  Object.keys(DEFAULT_LABELS).forEach(id=>{const el=document.getElementById(id);if(el)el.value=DEFAULT_LABELS[id];});
+  applyLabelsNow();
+  showToast('↺ Label dikembalikan ke default','warn');
+}
+
+function printDoc(type){
+  if(type==='invoice')goto('preview-invoice'); else goto('surat-jalan');
+  setTimeout(()=>window.print(),400);
+}
+
+function saveRecord(){
+  pushUndo('Simpan invoice');
+  const{grand}=recalc();
+  const rec={no_invoice:v('f_no'),nama_klien:v('f_klien'),alamat_klien:v('f_alamat_klien'),tanggal:v('f_tgl'),jatuh_tempo:v('f_jatuh'),grand_total:grand,status:v('f_status'),kurir:v('f_kurir'),kendaraan:v('f_kendaraan'),catatan:v('f_catatan'),items:JSON.parse(JSON.stringify(items)),saved_at:new Date().toISOString()};
+  const idx=savedInvoices.findIndex(r=>r.no_invoice===rec.no_invoice);
+  if(idx>=0)savedInvoices[idx]=rec; else savedInvoices.unshift(rec);
+  saveLocal();showToast('✅ Invoice tersimpan','success');refreshDashboard();
+}
+
+function loadHistory(){
+  const tbody=document.getElementById('riwayat-body');
+  document.getElementById('riwayat-info').textContent=`${savedInvoices.length} invoice tersimpan`;
+  if(!savedInvoices.length){tbody.innerHTML='<tr><td colspan="6"><div class="empty"><div class="e-icon">📋</div><p>Belum ada invoice</p></div></td></tr>';return;}
+  tbody.innerHTML=savedInvoices.map(r=>`<tr>
+    <td style="font-family:monospace;font-weight:700;color:var(--tea);font-size:.78rem">${r.no_invoice}</td>
+    <td>${esc(r.nama_klien||'—')}</td>
+    <td style="font-size:.78rem;color:var(--text2)">${r.tanggal?fmtDate(r.tanggal):'—'}</td>
+    <td>${statusBadge(r.status)}</td>
+    <td style="font-weight:700;text-align:right">${rpFmt(r.grand_total)}</td>
+    <td><div class="btn-row" style="justify-content:flex-end">
+      <button class="btn btn-ghost btn-sm" onclick="loadInvoice('${r.no_invoice}')">📂 Buka</button>
+      <button class="btn btn-${r.status==='paid'?'orange':r.status==='partial'?'green':'green'} btn-sm" onclick="toggleStatus('${r.no_invoice}')">${r.status==='paid'?'↩ Batal Lunas':r.status==='partial'?'✓ Lunas':'✓ Lunas'}</button>
+      <button class="btn btn-red btn-sm" onclick="deleteInvoice('${r.no_invoice}')">✕</button>
+    </div></td>
+  </tr>`).join('');
+}
+
+function loadInvoice(no){
+  const rec=savedInvoices.find(r=>r.no_invoice===no);if(!rec)return;
+  const sv=(id,val)=>{const el=document.getElementById(id);if(el)el.value=val||'';};
+  sv('f_no',rec.no_invoice);sv('f_klien',rec.nama_klien);sv('f_alamat_klien',rec.alamat_klien);
+  sv('f_tgl',rec.tanggal);sv('f_jatuh',rec.jatuh_tempo);sv('f_status',rec.status);
+  sv('f_kurir',rec.kurir);sv('f_kendaraan',rec.kendaraan);sv('f_catatan',rec.catatan);
+  items=(rec.items||[]).map(it=>({...it,id:Date.now()+Math.random()}));
+  renderItemsTable();recalc();goto('buat-invoice');
+  showToast(`📂 Invoice ${no} dibuka`,'success');
+}
+
+function toggleStatus(no){
+  pushUndo(`Ubah status ${no}`);
+  const rec=savedInvoices.find(r=>r.no_invoice===no);if(!rec)return;
+  const cycle={unpaid:'partial',partial:'paid',paid:'unpaid'};
+  const labels={unpaid:'⚠ Belum Lunas',partial:'⏳ Sebagian',paid:'✅ Lunas'};
+  rec.status=cycle[rec.status]||'unpaid';
+  saveLocal();loadHistory();refreshDashboard();
+  if(v('f_no')===no)document.getElementById('f_status').value=rec.status;
+  showToast(`${labels[rec.status]} — ${no}`,'success');
+}
+
+function deleteInvoice(no){
+  if(!confirm(`Hapus invoice ${no}?`))return;
+  pushUndo(`Hapus invoice ${no}`);
+  savedInvoices=savedInvoices.filter(r=>r.no_invoice!==no);
+  saveLocal();loadHistory();refreshDashboard();showToast('🗑 Invoice dihapus','warn');
+}
+
+let _mpImg=''; let _mpEmoji='📦';
+function genSKU(){
+  const ts=Date.now().toString(36).toUpperCase().slice(-4);
+  const rand=Math.random().toString(36).toUpperCase().slice(2,5);
+  document.getElementById('mp_sku').value=`SKU-${ts}${rand}`;
+}
+function setProductEmoji(e){ _mpEmoji=e; _mpImg=''; document.getElementById('mp_icon_preview').textContent=e; document.getElementById('mp_icon_preview').style.backgroundImage='none'; }
+function handleProductImage(input){
+  const f=input.files[0]; if(!f) return;
+  const r=new FileReader(); r.onload=e=>{ _mpImg=e.target.result; _mpEmoji=''; const prev=document.getElementById('mp_icon_preview'); prev.style.backgroundImage=`url('${_mpImg}')`; prev.style.backgroundSize='cover'; prev.style.backgroundPosition='center'; prev.textContent=''; }; r.readAsDataURL(f);
+}
+function addKatFav(){
+  const kat=document.getElementById('mp_kat').value.trim(); if(!kat){showToast('Ketik nama kategori dulu','warn');return;}
+  let favKats=JSON.parse(localStorage.getItem('inv_kat_favs')||'[]');
+  if(!favKats.includes(kat)){ favKats.push(kat); localStorage.setItem('inv_kat_favs',JSON.stringify(favKats)); refreshKatList(); showToast(`★ Kategori "${kat}" disimpan`,'success'); }
+  else showToast('Kategori sudah ada','warn');
+}
+function refreshKatList(){
+  const dl=document.getElementById('kat-list'); if(!dl) return;
+  const favKats=JSON.parse(localStorage.getItem('inv_kat_favs')||'[]');
+  const allKats=[...new Set([...favKats,...products.map(p=>p.kategori).filter(Boolean)])];
+  dl.innerHTML=allKats.map(k=>`<option value="${k}">`).join('');
+}
+function openAddProduct(){
+  document.getElementById('mp_id').value=''; _mpImg=''; _mpEmoji='📦';
+  document.getElementById('modal-prod-title').textContent='Tambah Produk';
+  ['mp_sku','mp_nama','mp_kat','mp_satuan'].forEach(id=>document.getElementById(id).value='');
+  ['mp_jual','mp_beli','mp_stok'].forEach(id=>document.getElementById(id).value=0);
+  document.getElementById('mp_min').value=5;
+  document.getElementById('mp_icon_preview').textContent='📦';
+  document.getElementById('mp_icon_preview').style.backgroundImage='none';
+  genSKU(); refreshKatList();
+  openModal('modal-product');
+}
+
+function editProduct(sku){
+  const p=products.find(x=>x.sku===sku);if(!p)return;
+  _mpImg=p.img||''; _mpEmoji=p.emoji||'📦';
+  document.getElementById('mp_id').value=sku;
+  document.getElementById('modal-prod-title').textContent='Edit Produk';
+  document.getElementById('mp_sku').value=p.sku;
+  document.getElementById('mp_nama').value=p.nama;
+  document.getElementById('mp_kat').value=p.kategori||'';
+  document.getElementById('mp_satuan').value=p.satuan||'pcs';
+  document.getElementById('mp_jual').value=p.harga_jual||0;
+  document.getElementById('mp_beli').value=p.harga_beli||0;
+  document.getElementById('mp_stok').value=p.stok||0;
+  document.getElementById('mp_min').value=p.min_stok||5;
+  const prev=document.getElementById('mp_icon_preview');
+  if(_mpImg){prev.style.backgroundImage=`url('${_mpImg}')`;prev.style.backgroundSize='cover';prev.style.backgroundPosition='center';prev.textContent='';}
+  else{prev.style.backgroundImage='none';prev.textContent=_mpEmoji||'📦';}
+  refreshKatList();
+  openModal('modal-product');
+}
+
+function saveProduct(){
+  const sku=document.getElementById('mp_sku').value.trim(),nama=document.getElementById('mp_nama').value.trim();
+  if(!sku||!nama){showToast('SKU dan Nama wajib diisi','error');return;}
+  pushUndo(`Simpan produk ${nama}`);
+  const prod={sku,nama,kategori:document.getElementById('mp_kat').value,satuan:document.getElementById('mp_satuan').value||'pcs',harga_jual:parseFloat(document.getElementById('mp_jual').value)||0,harga_beli:parseFloat(document.getElementById('mp_beli').value)||0,stok:parseInt(document.getElementById('mp_stok').value)||0,min_stok:parseInt(document.getElementById('mp_min').value)||5,img:_mpImg,emoji:_mpEmoji||'📦'};
+  const editId=document.getElementById('mp_id').value;
+  if(editId)products=products.map(p=>p.sku===editId?prod:p); else products.push(prod);
+  saveLocal();renderInventory();closeModal('modal-product');
+  showToast(`✅ Produk "${nama}" disimpan`,'success');
+}
+
+function deleteProduct(sku){
+  if(!confirm(`Hapus produk ${sku}?`))return;
+  pushUndo(`Hapus produk ${sku}`);
+  products=products.filter(p=>p.sku!==sku);
+  saveLocal();renderInventory();showToast('🗑 Produk dihapus','warn');
+}
+
+function adjustStock(sku,delta){
+  const p=products.find(x=>x.sku===sku);if(!p)return;
+  pushUndo(`${delta>0?'Tambah':'Kurang'} stok ${sku}`);
+  p.stok=Math.max(0,(p.stok||0)+delta);
+  saveLocal();renderInventory();
+  showToast(`Stok ${sku}: ${p.stok} ${p.satuan||'pcs'}`,delta>0?'success':'warn');
+}
+
+function renderInventory(){
+  const grid=document.getElementById('inv-product-grid'),tbody=document.getElementById('inv-tbl-body');
+  const tipis=products.filter(p=>p.stok<=p.min_stok);
+  const nilaiTotal=products.reduce((s,p)=>s+p.stok*p.harga_beli,0);
+  document.getElementById('inv-total-produk').textContent=products.length;
+  document.getElementById('inv-stok-tipis').textContent=tipis.length;
+  document.getElementById('inv-nilai').textContent=rpFmt(nilaiTotal);
+  if(!products.length){grid.innerHTML='';tbody.innerHTML='<tr><td colspan="9"><div class="empty"><div class="e-icon">📦</div><p>Belum ada produk. Klik "+ Tambah Produk".</p></div></td></tr>';return;}
+  const defIcons=['📦','🛍️','🔧','💡','👕','🍎','📱','🏠','🚗','💊'];
+  grid.innerHTML=products.map((p,i)=>{
+    const pct=Math.min(100,Math.round((p.stok/Math.max(p.min_stok*3,1))*100));
+    const cls=pct<=33?'low':pct<=60?'warn':'ok';
+    const lc=p.stok<=p.min_stok?' low-stock':'';
+    const iconHtml=p.img?`<img src="${p.img}" style="width:44px;height:44px;object-fit:cover;border-radius:8px">`:`<span style="font-size:2rem">${p.emoji||defIcons[i%defIcons.length]}</span>`;
+    return `<div class="inv-product-card${lc}">
+      <div class="ipc-icon">${iconHtml}</div>
+      <div class="ipc-name">${esc(p.nama)}</div>
+      <div class="ipc-sku">${p.sku} · ${p.kategori||'Umum'}</div>
+      <div class="ipc-price">${rpFmt(p.harga_jual)}</div>
+      <div class="ipc-stock">
+        <div><div class="ipc-stock-val" style="color:${cls==='low'?'var(--red)':cls==='warn'?'var(--orange)':'var(--green)'}">${p.stok}</div><div class="ipc-stock-label">${p.satuan||'pcs'}</div></div>
+        ${p.stok<=p.min_stok?'<span class="badge badge-low">Tipis</span>':'<span class="badge badge-ok">Aman</span>'}
+      </div>
+      <div class="progress-bar"><div class="progress-fill ${cls}" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+  tbody.innerHTML=products.map(p=>`<tr>
+    <td style="font-family:monospace;font-size:.78rem;color:var(--tea)">${p.sku}</td>
+    <td style="font-weight:600">${esc(p.nama)}</td>
+    <td style="color:var(--text2);font-size:.8rem">${p.kategori||'—'}</td>
+    <td>${rpFmt(p.harga_jual)}</td>
+    <td style="color:var(--text2)">${rpFmt(p.harga_beli)}</td>
+    <td style="font-weight:700;color:${p.stok<=p.min_stok?'var(--red)':'var(--text)'}">${p.stok} ${p.satuan||''}</td>
+    <td style="color:var(--text2)">${p.min_stok}</td>
+    <td>${p.stok<=p.min_stok?'<span class="badge badge-low">Tipis</span>':'<span class="badge badge-ok">Aman</span>'}</td>
+    <td><div class="btn-row" style="justify-content:flex-end;gap:.3rem">
+      <button class="btn btn-green btn-sm" onclick="adjustStock('${p.sku}',1)">+</button>
+      <button class="btn btn-orange btn-sm" onclick="adjustStock('${p.sku}',-1)">−</button>
+      <button class="btn btn-ghost btn-sm" onclick="editProduct('${p.sku}')">✏️</button>
+      <button class="btn btn-red btn-sm" onclick="deleteProduct('${p.sku}')">✕</button>
+    </div></td>
+  </tr>`).join('');
+}
+
+function openPickInventory(){
+  const list=document.getElementById('pick-inv-list');
+  if(!products.length){list.innerHTML='<div class="empty"><div class="e-icon">📦</div><p>Inventory kosong</p></div>';}
+  else list.innerHTML='<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Produk</th><th>Stok</th><th>Harga</th><th></th></tr></thead><tbody>'+
+    products.map(p=>`<tr>
+      <td><strong>${esc(p.nama)}</strong><div style="font-size:.72rem;color:var(--text3)">${p.sku}</div></td>
+      <td>${p.stok} ${p.satuan||'pcs'}</td><td>${rpFmt(p.harga_jual)}</td>
+      <td><button class="btn btn-tea btn-sm" onclick="pickProduct('${p.sku}')">+ Pilih</button></td>
+    </tr>`).join('')+'</tbody></table></div>';
+  openModal('modal-pick-inv');
+}
+
+function pickProduct(sku){
+  const p=products.find(x=>x.sku===sku);if(!p)return;
+  addItem(p.nama,1,p.satuan||'pcs',p.harga_jual);
+  closeModal('modal-pick-inv');showToast(`📦 ${p.nama} ditambahkan`,'success');
+}
+
+function refreshDashboard(){
+  const paidInv=savedInvoices.filter(r=>r.status==='paid');
+  const unpaidInv=savedInvoices.filter(r=>r.status!=='paid');
+  const revenue=paidInv.reduce((s,r)=>s+(r.grand_total||0),0);
+  const piutang=unpaidInv.reduce((s,r)=>s+(r.grand_total||0),0);
+  const lunas=paidInv.length;
+  document.getElementById('dash-revenue').textContent=rpFmt(revenue);
+  const elPiutang=document.getElementById('dash-piutang');
+  if(elPiutang)elPiutang.textContent=rpFmt(piutang);
+  document.getElementById('dash-total').textContent=rpFmt(revenue+piutang);
+  document.getElementById('dash-lunas').textContent=lunas;
+  document.getElementById('dash-count').textContent=savedInvoices.length;
+  document.getElementById('dash-produk').textContent=products.length;
+  const tbody=document.getElementById('dash-recent-body');
+  const recent=savedInvoices.slice(0,5);
+  if(!recent.length)tbody.innerHTML='<tr><td colspan="6"><div class="empty"><div class="e-icon">📋</div><p>Belum ada invoice</p></div></td></tr>';
+  else tbody.innerHTML=recent.map(r=>`<tr>
+    <td style="font-family:monospace;font-weight:700;color:var(--tea);font-size:.78rem">${r.no_invoice}</td>
+    <td>${esc(r.nama_klien||'—')}</td>
+    <td style="font-size:.78rem;color:var(--text2)">${r.tanggal?fmtDate(r.tanggal):'—'}</td>
+    <td>${statusBadge(r.status)}</td>
+    <td style="font-weight:700;text-align:right">${rpFmt(r.grand_total)}</td>
+    <td><div class="btn-row" style="justify-content:flex-end;gap:.3rem">
+      <button class="btn btn-ghost btn-sm" onclick="loadInvoice('${r.no_invoice}')">📂 Buka</button>
+      <button class="btn btn-${r.status==='paid'?'orange':r.status==='partial'?'green':'green'} btn-sm" onclick="toggleStatus('${r.no_invoice}')">${r.status==='paid'?'↩ Batal Lunas':r.status==='partial'?'✓ Lunas':'✓ Lunas'}</button>
+      <button class="btn btn-red btn-sm" onclick="deleteInvoice('${r.no_invoice}')">✕ Hapus</button>
+    </div></td>
+  </tr>`).join('');
+  const lowProds=products.filter(p=>p.stok<=p.min_stok);
+  const lowEl=document.getElementById('dash-low-stock');
+  if(!lowProds.length)lowEl.innerHTML='<div class="empty"><div class="e-icon">✅</div><p>Semua stok aman</p></div>';
+  else lowEl.innerHTML='<div style="display:flex;gap:.5rem;flex-wrap:wrap">'+lowProds.map(p=>`<span class="badge badge-low">⚠ ${esc(p.nama)}: ${p.stok} ${p.satuan||'pcs'}</span>`).join('')+'</div>';
+}
+
+function shareWA(){
+  const{grand}=recalc();
+  const klien=v('f_klien')||'Pelanggan',toko=v('s_nama_toko')||'Kami';
+  const no=v('f_no'),jatuh=v('f_jatuh')?fmtDate(v('f_jatuh')):'—';
+  const sMap={paid:'✅ LUNAS',unpaid:'❌ BELUM LUNAS',partial:'⏳ BAYAR SEBAGIAN'};
+  const msg=`Halo ${klien} 👋\n\nTagihan dari *${toko}*:\n\n📄 No. Invoice: ${no}\n💰 Total: ${rpFmt(grand)}\n📅 Jatuh Tempo: ${jatuh}\n💳 Status: ${sMap[v('f_status')]||'—'}\n\nTerima kasih 🙏`;
+  window.open(`https://wa.me/${v('f_wa_klien').replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+function saveCreds(){localStorage.setItem('sb_url',document.getElementById('sb_url').value);localStorage.setItem('sb_key',document.getElementById('sb_key').value);}
+function loadCreds(){document.getElementById('sb_url').value=localStorage.getItem('sb_url')||'';document.getElementById('sb_key').value=localStorage.getItem('sb_key')||'';}
+function sbHeaders(){const key=localStorage.getItem('sb_key');return{'apikey':key,'Authorization':`Bearer ${key}`,'Content-Type':'application/json','Prefer':'return=representation'};}
+function sbUrl(table,query=''){return `${localStorage.getItem('sb_url')}/rest/v1/${table}${query?'?'+query:''}`;}
+
+async function testConn(){
+  const url=localStorage.getItem('sb_url'),key=localStorage.getItem('sb_key'),el=document.getElementById('conn-status');
+  if(!url||!key){showToast('Isi URL dan Key terlebih dahulu','error');return;}
+  el.textContent='◌ Menguji...';el.style.color='var(--orange)';
+  try{
+    const r=await fetch(sbUrl('invoices','limit=1&select=id'),{headers:sbHeaders()});
+    if(r.ok||r.status===406){
+      el.textContent='● Terhubung ✓';el.style.color='var(--green)';
+      showToast('✅ Koneksi Supabase berhasil!','success');
+    } else { throw new Error(r.status+': '+await r.text()); }
+  } catch(e){ el.textContent='● Gagal: '+e.message.slice(0,40); el.style.color='var(--red)'; showToast('❌ '+e.message.slice(0,60),'error'); }
+}
+
+async function cloudSaveInvoice(){
+  const url=localStorage.getItem('sb_url'),key=localStorage.getItem('sb_key');
+  if(!url||!key){showToast('Konfigurasi Supabase dulu di Pengaturan','warn');return false;}
+  const{grand}=recalc();
+  const rec={no_invoice:v('f_no'),nama_klien:v('f_klien'),alamat_klien:v('f_alamat_klien'),tanggal:v('f_tgl')||null,jatuh_tempo:v('f_jatuh')||null,grand_total:grand,status:v('f_status'),kurir:v('f_kurir'),kendaraan:v('f_kendaraan'),catatan:v('f_catatan')};
+  try{
+    const r=await fetch(sbUrl('invoices'),{method:'POST',headers:{...sbHeaders(),'Prefer':'resolution=merge-duplicates,return=representation'},body:JSON.stringify(rec)});
+    const data=await r.json();
+    if(!r.ok) throw new Error(JSON.stringify(data));
+    const invId=Array.isArray(data)?data[0]?.id:data?.id;
+    if(invId){
+      // Delete old items then re-insert
+      await fetch(sbUrl('invoice_items',`invoice_id=eq.${invId}`),{method:'DELETE',headers:sbHeaders()});
+      const its=items.filter(i=>i.nama).map(i=>({invoice_id:invId,nama_barang:i.nama,qty:i.qty,satuan:i.satuan,harga_satuan:i.harga,subtotal:i.qty*i.harga}));
+      if(its.length) await fetch(sbUrl('invoice_items'),{method:'POST',headers:sbHeaders(),body:JSON.stringify(its)});
+    }
+    showToast('☁️ Invoice tersimpan ke cloud','success'); return true;
+  } catch(e){ showToast('❌ Cloud error: '+e.message.slice(0,50),'error'); return false; }
+}
+
+async function cloudLoadHistory(){
+  const url=localStorage.getItem('sb_url'),key=localStorage.getItem('sb_key');
+  if(!url||!key) return null;
+  try{
+    const r=await fetch(sbUrl('invoices','select=*&order=created_at.desc&limit=50'),{headers:sbHeaders()});
+    if(!r.ok) throw new Error(r.status);
+    return await r.json();
+  } catch(e){ showToast('❌ Gagal load cloud: '+e.message,'error'); return null; }
+}
+
+async function cloudSaveProducts(){
+  const url=localStorage.getItem('sb_url'),key=localStorage.getItem('sb_key');
+  if(!url||!key) return;
+  try{
+    for(const p of products){
+      await fetch(sbUrl('products'),{method:'POST',headers:{...sbHeaders(),'Prefer':'resolution=merge-duplicates,return=representation'},body:JSON.stringify({sku:p.sku,nama:p.nama,kategori:p.kategori,harga_jual:p.harga_jual,harga_beli:p.harga_beli,stok:p.stok,min_stok:p.min_stok,satuan:p.satuan})});
+    }
+    showToast('☁️ Produk tersimpan ke cloud','success');
+  } catch(e){ showToast('❌ Cloud produk error: '+e.message.slice(0,40),'error'); }
+}
+
+function saveLocal(){localStorage.setItem('inv_invoices',JSON.stringify(savedInvoices));localStorage.setItem('inv_products',JSON.stringify(products));}
+function toggleStatus(no){
+  const r=savedInvoices.find(x=>x.no_invoice===no);
+  if(!r)return;
+  pushUndo('Ubah status invoice');
+  if(r.status==='paid')r.status='unpaid';
+  else if(r.status==='unpaid')r.status='paid';
+  else r.status='paid';
+  saveLocal();loadHistory();refreshDashboard();
+  showToast(`Status ${no} → ${r.status==='paid'?'Lunas':'Belum Lunas'}`,'success');
+}
+function loadLocal(){savedInvoices=JSON.parse(localStorage.getItem('inv_invoices')||'[]');products=JSON.parse(localStorage.getItem('inv_products')||'[]');}
+
+function newInvoice(){
+  const adaKlien=v('f_klien').trim()!=='';
+  const adaItem=items.some(i=>i.nama&&i.nama.trim()!=='');
+  if(adaKlien||adaItem){
+    if(!confirm('Buat invoice baru? Data invoice saat ini yang belum disimpan akan hilang.'))return;
+  }
+  resetInvoiceOnly();
+}
+
+function resetInvoiceOnly(){
+  pushUndo('Invoice baru');
+  // Hanya reset data KLIEN & ITEM — data toko tetap
+  ['f_klien','f_alamat_klien','f_wa_klien','f_catatan','f_kurir','f_kendaraan'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('f_diskon').value=0;
+  document.getElementById('f_status').value='unpaid';
+  document.getElementById('f_ppn').value='yes';
+  items=[];generateNo();setDates();addItem();recalc();
+  goto('buat-invoice');
+  showToast('📄 Invoice baru siap','success');
+}
+
+function resetForm(){
+  if(!confirm('Reset semua data termasuk data toko?'))return;
+  pushUndo('Reset total');
+  TOKO_FIELDS.forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  ['f_klien','f_alamat_klien','f_wa_klien','f_catatan','f_kurir','f_kendaraan'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('f_diskon').value=0;
+  document.getElementById('f_status').value='unpaid';
+  document.getElementById('f_ppn').value='yes';
+  logoB64='';document.getElementById('logo-prev').style.display='none';document.getElementById('logo-ph').style.display='block';
+  saveTokoData();
+  items=[];generateNo();setDates();addItem();recalc();
+  showToast('🔄 Semua data direset','success');
+}
+
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+
+// ══════════════════════════════════════════════════════
+//  BRANDING & TEMA
+// ══════════════════════════════════════════════════════
+let brandLogoB64 = '';
+
+const THEMES = {
+  default: { accent:'#89CDD3', bg:'#0f1923' },
+  purple:  { accent:'#b48cff', bg:'#13101f' },
+  orange:  { accent:'#ff9a4a', bg:'#1f1208' },
+  green:   { accent:'#4ad87a', bg:'#0a1a0f' },
+  pink:    { accent:'#ff6aaa', bg:'#1f0f18' },
+  light:   { accent:'#0e8a9e', bg:'#f0f4f8' },
+};
+
+function applyTheme(name){
+  // remove old theme
+  document.documentElement.removeAttribute('data-theme');
+  document.getElementById('custom-color-panel').style.display='none';
+  document.querySelectorAll('.theme-chip').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll(`.theme-chip[data-theme="${name}"]`).forEach(c=>c.classList.add('active'));
+
+  if(name==='custom'){
+    document.getElementById('custom-color-panel').style.display='block';
+    applyCustomColor();
+    return;
+  }
+  if(name!=='default') document.documentElement.setAttribute('data-theme',name);
+  // update meta theme-color
+  const accent = THEMES[name]?.accent||'#89CDD3';
+  const bg = THEMES[name]?.bg||'#0f1923';
+  document.querySelector('meta[name="theme-color"]').content = bg;
+  localStorage.setItem('inv_theme', name);
+}
+
+function applyCustomColor(){
+  const accent = document.getElementById('custom-accent').value;
+  const bg     = document.getElementById('custom-bg').value;
+  // Convert hex to r,g,b
+  const hexToRgb = h => { const r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16); return `${r},${g},${b}`; };
+  const mixHex = (h,factor) => {
+    let r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);
+    const mix=(c,t,f)=>Math.round(c+(t-c)*f);
+    const isLight=parseInt(bg.slice(1,3),16)>128;
+    const t=isLight?0:255;
+    return `#${mix(r,t,factor).toString(16).padStart(2,'0')}${mix(g,t,factor).toString(16).padStart(2,'0')}${mix(b,t,factor).toString(16).padStart(2,'0')}`;
+  };
+  const isLight=parseInt(bg.slice(1,3),16)>128;
+  const textBase = isLight ? '#1a2535':'#ddeeff';
+  const textMid  = isLight ? '#4a6080':'#7a9bb8';
+  const textDim  = isLight ? '#7a90a8':'#4d6e8a';
+
+  const r=document.documentElement;
+  r.style.setProperty('--bg',bg);
+  r.style.setProperty('--bg2',mixHex(bg,.08));
+  r.style.setProperty('--bg3',mixHex(bg,.15));
+  r.style.setProperty('--bg4',mixHex(bg,.22));
+  r.style.setProperty('--border',mixHex(bg,.28));
+  r.style.setProperty('--border2',mixHex(bg,.4));
+  r.style.setProperty('--text',textBase);
+  r.style.setProperty('--text2',textMid);
+  r.style.setProperty('--text3',textDim);
+  r.style.setProperty('--tea',accent);
+  r.style.setProperty('--tea2',mixHex(accent,.15));
+  r.style.setProperty('--tea3',mixHex(accent,.3));
+  r.style.setProperty('--tea4',mixHex(accent,.5));
+  r.style.setProperty('--teabg',`rgba(${hexToRgb(accent)},.13)`);
+  r.style.setProperty('--teaborder',`rgba(${hexToRgb(accent)},.3)`);
+  r.style.setProperty('--teanav',`rgba(${hexToRgb(accent)},.08)`);
+  r.style.setProperty('--teadark',mixHex(accent,.6));
+  r.style.setProperty('--teadeep',mixHex(accent,.8));
+  document.getElementById('custom-swatch').style.background=`linear-gradient(135deg,${bg},${accent})`;
+  document.querySelector('meta[name="theme-color"]').content=bg;
+  localStorage.setItem('inv_theme','custom');
+  localStorage.setItem('inv_theme_custom', JSON.stringify({accent,bg}));
+}
+
+function loadTheme(){
+  const saved=localStorage.getItem('inv_theme')||'default';
+  if(saved==='custom'){
+    document.querySelectorAll('.theme-chip[data-theme="custom"]').forEach(c=>c.classList.add('active'));
+    document.querySelectorAll('.theme-chip[data-theme="default"]').forEach(c=>c.classList.remove('active'));
+    document.getElementById('custom-color-panel').style.display='block';
+    const custom=JSON.parse(localStorage.getItem('inv_theme_custom')||'{}');
+    if(custom.accent) document.getElementById('custom-accent').value=custom.accent;
+    if(custom.bg) document.getElementById('custom-bg').value=custom.bg;
+    applyCustomColor();
+  } else {
+    applyTheme(saved);
+  }
+}
+
+function handleBrandLogo(input){
+  const file=input.files[0]; if(!file) return;
+  const r=new FileReader();
+  r.onload=e=>{
+    brandLogoB64=e.target.result;
+    const prev=document.getElementById('brand-logo-prev');
+    prev.src=brandLogoB64; prev.style.display='block';
+    document.getElementById('brand-logo-ph').style.display='none';
+  };
+  r.readAsDataURL(file);
+}
+
+function removeBrandLogo(){
+  brandLogoB64='';
+  document.getElementById('brand-logo-prev').style.display='none';
+  document.getElementById('brand-logo-ph').style.display='block';
+  document.getElementById('brand-logo-file').value='';
+}
+
+function previewBrand(){
+  const name=document.getElementById('brand_name').value||'Invoice Pro';
+  const sub=document.getElementById('brand_sub').value||'Biru Telur Asin Edition';
+  document.getElementById('sidebar-app-name').textContent=name;
+  document.getElementById('sidebar-app-sub').textContent=sub;
+  document.title=name;
+}
+
+function saveBranding(){
+  const name=document.getElementById('brand_name').value.trim()||'Invoice Pro';
+  const sub=document.getElementById('brand_sub').value.trim()||'Biru Telur Asin Edition';
+  const branding={name,sub,logo:brandLogoB64};
+  localStorage.setItem('inv_branding',JSON.stringify(branding));
+  applyBranding(branding);
+  showToast('✅ Branding disimpan','success');
+}
+
+function applyBranding(b){
+  if(!b) return;
+  const name=b.name||'Invoice Pro';
+  const sub=b.sub||'Biru Telur Asin Edition';
+  document.getElementById('sidebar-app-name').textContent=name;
+  document.getElementById('sidebar-app-sub').textContent=sub;
+  document.title=name;
+  const wrap=document.getElementById('brand-logo-wrap');
+  const sideImg=document.getElementById('sidebar-logo-img');
+  if(b.logo){
+    sideImg.src=b.logo;
+    wrap.style.display='block';
+  } else {
+    wrap.style.display='none';
+  }
+}
+
+function loadBranding(){
+  const saved=JSON.parse(localStorage.getItem('inv_branding')||'null');
+  if(!saved) return;
+  brandLogoB64=saved.logo||'';
+  document.getElementById('brand_name').value=saved.name||'';
+  document.getElementById('brand_sub').value=saved.sub||'';
+  if(brandLogoB64){
+    const prev=document.getElementById('brand-logo-prev');
+    prev.src=brandLogoB64; prev.style.display='block';
+    document.getElementById('brand-logo-ph').style.display='none';
+  }
+  applyBranding(saved);
+  loadGeminiKey();
+}
+
+function resetBranding(){
+  if(!confirm('Reset branding & tema ke default?')) return;
+  localStorage.removeItem('inv_branding');
+  brandLogoB64='';
+  document.getElementById('brand_name').value='';
+  document.getElementById('brand_sub').value='';
+  document.getElementById('brand-logo-prev').style.display='none';
+  document.getElementById('brand-logo-ph').style.display='block';
+  document.getElementById('brand-logo-wrap').style.display='none';
+  document.getElementById('sidebar-app-name').textContent='🐣 Invoice Pro';
+  document.getElementById('sidebar-app-sub').textContent='Biru Telur Asin Edition';
+  document.title='Invoice Pro — Biru Telur Asin';
+  applyTheme('default');
+  showToast('↺ Branding & tema direset','warn');
+}
+
+function saveGeminiKey(){ localStorage.setItem('gemini_key', document.getElementById('gemini_key').value); }
+function loadGeminiKey(){ const k=localStorage.getItem('gemini_key')||''; const el=document.getElementById('gemini_key'); if(el) el.value=k; const el2=document.getElementById('gemini_key2'); if(el2) el2.value=k; }
+function syncGeminiKey(){ const el=document.getElementById('gemini_key2'); if(el){ localStorage.setItem('gemini_key',el.value); const el1=document.getElementById('gemini_key'); if(el1)el1.value=el.value; } }
+function aiQuick(prompt){ document.getElementById('ai-input').value=prompt; sendAI(); }
+async function sendAI(){
+  const keyEl=document.getElementById('gemini_key');
+  const key=(keyEl&&keyEl.value.trim())||localStorage.getItem('gemini_key')||'';
+  if(!key){ showToast('Masukkan Gemini API Key terlebih dahulu','error'); goto('ai-assistant'); return; }
+  const input=document.getElementById('ai-input');
+  const msg=input.value.trim(); if(!msg) return;
+  input.value=''; input.style.height='auto';
+  const chat=document.getElementById('ai-chat');
+  chat.innerHTML+=`<div style="display:flex;justify-content:flex-end"><div style="background:var(--teabg);border:1px solid var(--teaborder);color:var(--text);padding:.6rem .9rem;border-radius:12px 12px 2px 12px;max-width:80%;font-size:.85rem;line-height:1.6">${esc(msg)}</div></div>`;
+  const thinkEl=document.createElement('div');
+  thinkEl.innerHTML=`<div style="display:flex;align-items:center;gap:.5rem;color:var(--text3);font-size:.82rem"><div class="ai-dot-pulse"></div> AI sedang berpikir...</div>`;
+  chat.appendChild(thinkEl); chat.scrollTop=chat.scrollHeight;
+  const btnSend=document.getElementById('ai-send-btn'); if(btnSend) btnSend.disabled=true;
+  // Context: inject current invoice data
+  const ctx=`[Konteks Bisnis User]
+Nama Toko: ${v('s_nama_toko')||'N/A'}
+Total Tagihan: ${document.getElementById('t_grand')?.textContent||'N/A'}
+Jumlah Produk: ${products.length}
+Jumlah Invoice: ${savedInvoices.length}
+
+`;
+  try{
+    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${key}`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{parts:[{text:ctx+'[Pertanyaan User]\n'+msg+'\n\n[Instruksi: Jawab dalam Bahasa Indonesia, singkat, praktis, dan relevan untuk pemilik bisnis UMKM Indonesia. Gunakan format rapi dengan emoji jika sesuai.]'}]}],generationConfig:{maxOutputTokens:800,temperature:0.7}})
+    });
+    const data=await res.json();
+    thinkEl.remove();
+    if(data.candidates&&data.candidates[0]){
+      const text=(data.candidates[0].content?.parts?.[0]?.text||'').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>').replace(/\* /g,'• ');
+      chat.innerHTML+=`<div style="display:flex;justify-content:flex-start"><div style="background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:.6rem .9rem;border-radius:2px 12px 12px 12px;max-width:85%;font-size:.85rem;line-height:1.6">🤖 ${text}</div></div>`;
+    } else if(data.error){
+      chat.innerHTML+=`<div style="color:var(--red);font-size:.82rem;padding:.5rem">❌ Error: ${esc(data.error.message||'Terjadi kesalahan')}</div>`;
+    }
+  } catch(err){
+    thinkEl.remove();
+    chat.innerHTML+=`<div style="color:var(--red);font-size:.82rem;padding:.5rem">❌ Gagal menghubungi Gemini API. Periksa koneksi dan API Key.</div>`;
+  }
+  chat.scrollTop=chat.scrollHeight;
+  if(btnSend) btnSend.disabled=false;
+}
+
+function showToast(msg,type='success'){const t=document.getElementById('toast');t.textContent=msg;t.className=`show ${type}`;clearTimeout(t._t);t._t=setTimeout(()=>t.className='',3500);}
+function rpFmt(n){return 'Rp '+Math.round(n||0).toLocaleString('id-ID');}
+function fmtDate(s){if(!s)return'';return new Date(s+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});}
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function statusBadge(s){const m={paid:['badge-paid','✓ Lunas'],unpaid:['badge-unpaid','⚠ Belum Lunas'],partial:['badge-partial','⏳ Sebagian']};const[c,l]=m[s]||m.unpaid;return `<span class="badge ${c}">${l}</span>`;}
+</script>
+</body>
+</html>
